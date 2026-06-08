@@ -1,0 +1,67 @@
+<scroll-view scroll-y style="height:100vh;background:#f5f7fb" enhanced show-scrollbar="{{false}}">
+  <view class="form-page">
+
+    <!-- 顶部提示条 -->
+    <view class="form-banner anim-fadein">
+      <view class="fb-icon">{{isEdit ? '✎' : '＋'}}</view>
+      <view>
+        <view class="fb-title">{{isEdit ? '编辑记录' : '新增记录'}}</view>
+        <view class="fb-sub">{{moduleTitle}}</view>
+      </view>
+    </view>
+
+    <!-- 字段卡 -->
+    <view class="card form-card anim-fadeup">
+      <view wx:for="{{fields}}" wx:key="key" class="form-item">
+        <view class="form-label">
+          <text>{{item.label}}</text>
+          <text wx:if="{{item.required}}" class="required"> *</text>
+        </view>
+
+        <input wx:if="{{item.type==='text'||item.type==='tel'}}" class="form-input"
+          value="{{formData[item.key]}}" placeholder="请输入{{item.label}}"
+          type="{{item.type==='tel'?'number':'text'}}" bindinput="onInput" data-key="{{item.key}}"/>
+
+        <input wx:elif="{{item.type==='number'}}" class="form-input"
+          value="{{formData[item.key]}}" placeholder="请输入{{item.label}}"
+          type="digit" bindinput="onInput" data-key="{{item.key}}"/>
+
+        <textarea wx:elif="{{item.type==='textarea'}}" class="form-textarea"
+          value="{{formData[item.key]}}" placeholder="请输入{{item.label}}"
+          bindinput="onInput" data-key="{{item.key}}" auto-height maxlength="500"/>
+
+        <picker wx:elif="{{item.type==='date'}}" mode="date" value="{{formData[item.key]}}"
+          bindchange="onDateChange" data-key="{{item.key}}">
+          <view class="picker-display">
+            <text class="{{formData[item.key]?'picker-val':'picker-placeholder'}}">{{formData[item.key]||'请选择日期'}}</text>
+            <text class="picker-arrow">›</text>
+          </view>
+        </picker>
+
+        <picker wx:elif="{{item.type==='select'}}" range="{{item.options}}"
+          bindchange="onSelectChange" data-key="{{item.key}}" data-options="{{item.options}}">
+          <view class="picker-display">
+            <text class="{{formData[item.key]?'picker-val':'picker-placeholder'}}">{{formData[item.key]||'请选择'}}</text>
+            <text class="picker-arrow">›</text>
+          </view>
+        </picker>
+
+        <picker wx:elif="{{item.type==='relation'}}" range="{{relationOptions[item.source]}}" range-key="label"
+          bindchange="onRelationChange" data-key="{{item.key}}" data-source="{{item.source}}" data-valuefield="{{item.valueField||'id'}}">
+          <view class="picker-display">
+            <text class="{{formData[item.key]?'picker-val':'picker-placeholder'}}">
+              {{formDisplay[item.key] || (relationOptions[item.source].length===0?'（暂无可选项）':'请选择')}}
+            </text>
+            <text class="picker-arrow">›</text>
+          </view>
+        </picker>
+      </view>
+    </view>
+
+    <button class="form-submit {{submitting?'submitting':''}}" bindtap="onSubmit" disabled="{{submitting}}">
+      {{submitting ? '保存中...' : (isEdit ? '保存修改' : '提交新增')}}
+    </button>
+    <view style="height:40rpx"></view>
+
+  </view>
+</scroll-view>

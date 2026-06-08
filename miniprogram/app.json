@@ -1,0 +1,47 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/customer/index",
+    "pages/asset/index",
+    "pages/production/index",
+    "pages/finance/index",
+    "pages/form/index",
+    "pages/checkin/index",
+    "pages/stats/index",
+    "pages/manage/index",
+    "pages/login/index",
+    "pages/users/index",
+    "pages/roles/index",
+    "pages/role-edit/index",
+    "pages/change-pwd/index",
+    "pages/approval/index",
+    "pages/approval-config/index"
+  ],
+  "tabBar": {
+    "custom": true,
+    "color": "#98a2b3",
+    "selectedColor": "#3b5bdb",
+    "backgroundColor": "#ffffff",
+    "list": [
+      { "pagePath": "pages/index/index",      "text": "首页" },
+      { "pagePath": "pages/customer/index",   "text": "客户" },
+      { "pagePath": "pages/asset/index",      "text": "资产" },
+      { "pagePath": "pages/production/index", "text": "生产" },
+      { "pagePath": "pages/finance/index",    "text": "财务" }
+    ]
+  },
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTitleText": "助企腾飞",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f5f7fb",
+    "enablePullDownRefresh": false
+  },
+  "permission": {
+    "scope.userLocation": { "desc": "用于打卡记录现场位置并生成照片水印" }
+  },
+  "requiredPrivateInfos": ["getLocation"],
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,24 @@
+# 依赖
+node_modules/
+
+# 环境配置（含数据库密码、密钥，绝不入库）
+.env
+
+# 运行日志
+logs/
+*.log
+
+# 用户上传的文件（打卡照片、附件等）
+uploads/
+
+# 旧版 lowdb 文件（已迁移到 MySQL，仅作演示数据源可选保留）
+yida.json
+*.db
+*.db-*
+
+# 系统
+.DS_Store
+Thumbs.db
+
+# 微信开发者工具
+miniprogram/project.private.config.json

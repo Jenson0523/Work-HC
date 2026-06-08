@@ -1,0 +1,39 @@
+<wxs module="t">
+module.exports.has = function (arr, k) {
+  if (!arr) return false;
+  for (var i = 0; i < arr.length; i++) { if (arr[i] === k) return true; }
+  return false;
+};
+</wxs>
+<scroll-view scroll-y style="height:100vh;background:#f5f7fb" enhanced show-scrollbar="{{false}}">
+  <view class="acfg-page">
+    <view class="acfg-tip">为每个模块设置"需审批的操作"和"审批角色"。开启后，普通用户的对应操作需审批通过才生效（超级主管理员豁免）。</view>
+
+    <view wx:for="{{modules}}" wx:key="module" class="ac-card anim-fadeup" style="animation-delay:{{index<14?index*0.03:0}}s">
+      <view class="ac-head">
+        <text class="ac-name">{{item.label}}</text>
+        <switch checked="{{item.enabled}}" bindchange="toggleEnabled" data-i="{{index}}" color="#3b5bdb"/>
+      </view>
+
+      <block wx:if="{{item.enabled}}">
+        <view class="ac-row">
+          <text class="ac-lab">需审批操作</text>
+          <view class="ac-chips">
+            <view wx:for="{{actions}}" wx:for-item="a" wx:key="key"
+              class="ac-chip {{t.has(item.need_actions, a.key) ? 'on' : ''}}"
+              bindtap="toggleAction" data-i="{{index}}" data-a="{{a.key}}">{{a.name}}</view>
+          </view>
+        </view>
+        <view class="ac-row">
+          <text class="ac-lab">审批角色</text>
+          <picker range="{{roleNames}}" bindchange="pickRole" data-i="{{index}}">
+            <view class="ac-picker {{item.approver_role_id?'':'ph'}}">
+              {{item.approver_role_name || '请选择审批角色'}} ›
+            </view>
+          </picker>
+        </view>
+      </block>
+    </view>
+    <view style="height:60rpx"></view>
+  </view>
+</scroll-view>

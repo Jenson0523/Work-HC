@@ -1,0 +1,72 @@
+<wxs src="../../utils/util.wxs" module="util"/>
+<view class="page-wrap">
+
+  <scroll-view scroll-x class="tabs-bar" enhanced show-scrollbar="{{false}}">
+    <view wx:for="{{tabs}}" wx:key="module"
+      class="tab-item {{activeTab === item.module ? 'active' : ''}}"
+      bindtap="switchTab" data-module="{{item.module}}">{{item.name}}</view>
+  </scroll-view>
+
+  <view class="search-wrap">
+    <view class="search-inner">
+      <text class="search-icon">🔍</text>
+      <input class="search-input" placeholder="搜索关键字..." bindinput="onSearch" value="{{searchQuery}}"/>
+    </view>
+  </view>
+
+  <view class="toolbar">
+    <view class="toolbar-count">共 <text class="tc-num">{{total}}</text> 条记录</view>
+    <view wx:if="{{perm.export}}" class="export-btn" bindtap="onExport"><text>📤</text><text>导出</text></view>
+  </view>
+
+  <scroll-view scroll-y class="list-wrap"
+    refresher-enabled="{{true}}" bindrefresherrefresh="onRefresh" refresher-triggered="{{refreshing}}"
+    bindscrolltolower="loadMore" enhanced show-scrollbar="{{false}}">
+
+    <view wx:if="{{noPerm}}" class="empty-wrap">
+      <view class="empty-icon">🔒</view>
+      <view class="empty-text">您没有查看该模块的权限</view>
+    </view>
+
+    <block wx:elif="{{firstLoad && loading}}">
+      <view class="skeleton"></view><view class="skeleton"></view><view class="skeleton"></view>
+    </block>
+
+    <view wx:elif="{{list.length === 0}}" class="empty-wrap">
+      <view class="empty-icon">📋</view>
+      <view class="empty-text">暂无数据{{perm.create ? '，点击右下角 ＋ 新增' : ''}}</view>
+    </view>
+
+    <block wx:else>
+      <view wx:for="{{list}}" wx:key="id" class="list-item card" style="animation-delay:{{index < 12 ? index * 0.04 : 0}}s">
+        <view class="item-content" bindtap="onEdit" data-id="{{item.id}}">
+          <view class="item-header">
+            <view class="item-title">{{item[cfg.titleField] || '未命名'}}</view>
+            <view wx:if="{{item.status}}" class="item-badge {{util.statusBadgeClass(item.status)}}">{{item.status}}</view>
+          </view>
+          <view class="item-fields">
+            <view wx:for="{{cfg.subtitleFields}}" wx:key="key" wx:for-item="sf" class="item-field">
+              <text class="field-label">{{sf.label}}</text>
+              <text class="field-value">{{item[sf.key] || '-'}}</text>
+            </view>
+          </view>
+          <view class="item-footer">
+            <text class="item-serial">{{item[cfg.serialField] || ''}}</text>
+            <text class="item-time">{{util.formatDate(item.created_at)}}</text>
+          </view>
+        </view>
+        <view wx:if="{{perm.edit || perm.delete}}" class="item-actions">
+          <button wx:if="{{perm.edit}}" class="btn-edit" size="mini" catchtap="onEdit" data-id="{{item.id}}">✎ 编辑</button>
+          <button wx:if="{{perm.delete}}" class="btn-del" size="mini" catchtap="onDelete" data-id="{{item.id}}">🗑 删除</button>
+        </view>
+      </view>
+      <view class="load-more-wrap">
+        <view wx:if="{{hasMore && !loading}}" class="load-more">上拉加载更多</view>
+        <view wx:elif="{{loading}}" class="load-more">加载中…</view>
+        <view wx:elif="{{list.length > 0}}" class="no-more">— 已显示全部 —</view>
+      </view>
+    </block>
+  </scroll-view>
+
+  <view wx:if="{{perm.create}}" class="fab" bindtap="onAdd"><text>＋</text></view>
+</view>

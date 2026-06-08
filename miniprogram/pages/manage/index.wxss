@@ -1,0 +1,56 @@
+.mng-page { padding: 24rpx 24rpx 40rpx; }
+
+/* 用户卡 */
+.user-card {
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; gap: 24rpx;
+  background: linear-gradient(135deg, #2d3fa6, #3b5bdb, #6b8afd);
+  border-radius: 24rpx; padding: 36rpx 34rpx; margin-bottom: 8rpx;
+  box-shadow: 0 12rpx 36rpx rgba(59,91,219,.32);
+}
+.uc-orb { position: absolute; top: -50rpx; right: -40rpx; width: 220rpx; height: 220rpx; background: radial-gradient(circle, rgba(255,255,255,.2) 0%, transparent 70%); border-radius: 50%; }
+.uc-avatar {
+  width: 100rpx; height: 100rpx; border-radius: 50%;
+  background: rgba(255,255,255,.22); border: 2rpx solid rgba(255,255,255,.4);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 44rpx; font-weight: 800; color: #fff; flex-shrink: 0; position: relative; z-index: 1;
+}
+.uc-info { position: relative; z-index: 1; }
+.uc-name { font-size: 36rpx; font-weight: 800; color: #fff; }
+.uc-role { font-size: 23rpx; color: rgba(255,255,255,.8); margin-top: 8rpx; background: rgba(255,255,255,.18); display: inline-block; padding: 4rpx 18rpx; border-radius: 20rpx; }
+
+/* 导出分组 */
+.exp-group { margin-top: 8rpx; }
+.eg-head { display: flex; align-items: center; gap: 12rpx; padding: 8rpx 8rpx 14rpx; }
+.eg-dot { width: 14rpx; height: 14rpx; border-radius: 4rpx; }
+.eg-title { font-size: 26rpx; font-weight: 700; color: #101828; }
+.eg-card { padding: 6rpx 28rpx; }
+.exp-row { display: flex; align-items: center; justify-content: space-between; padding: 22rpx 0; border-bottom: 1rpx solid #f2f4f7; }
+.exp-row:last-child { border-bottom: none; }
+.exp-name { font-size: 27rpx; color: #344054; font-weight: 500; }
+.exp-btns { display: flex; gap: 14rpx; }
+.exp-b { font-size: 22rpx; font-weight: 600; padding: 10rpx 26rpx; border-radius: 30rpx; transition: transform .15s; }
+.exp-b:active { transform: scale(.92); }
+.exp-b.xls { color: #12b76a; background: #e7f8f0; }
+.exp-b.doc { color: #3b5bdb; background: #eef1fe; }
+
+/* 菜单卡 */
+.menu-card { margin: 0; padding: 6rpx 28rpx; }
+.menu-row { display: flex; align-items: center; gap: 20rpx; padding: 24rpx 0; }
+.menu-ic { width: 72rpx; height: 72rpx; border-radius: 18rpx; display: flex; align-items: center; justify-content: center; font-size: 36rpx; flex-shrink: 0; }
+.menu-info { flex: 1; min-width: 0; }
+.menu-t { font-size: 28rpx; font-weight: 700; color: #101828; }
+.menu-d { font-size: 22rpx; color: #98a2b3; margin-top: 4rpx; }
+.url-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.menu-arrow { font-size: 40rpx; color: #c0c7d4; }
+.menu-copy { font-size: 23rpx; color: #3b5bdb; background: #eef1fe; padding: 8rpx 22rpx; border-radius: 30rpx; font-weight: 600; }
+.menu-badge { min-width: 36rpx; height: 36rpx; padding: 0 10rpx; border-radius: 18rpx; background: #f04438; color: #fff; font-size: 22rpx; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.menu-line { height: 1rpx; background: #f2f4f7; }
+
+.logout-btn {
+  margin: 36rpx 0 16rpx; height: 92rpx; line-height: 92rpx; text-align: center;
+  background: #fff; color: #f04438; font-size: 29rpx; font-weight: 700;
+  border-radius: 20rpx; box-shadow: 0 4rpx 16rpx rgba(16,24,40,.05);
+}
+.logout-btn:active { background: #fdecec; }
+.mng-footer { text-align: center; font-size: 21rpx; color: #cbd2dd; margin-top: 20rpx; }

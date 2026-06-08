@@ -1,0 +1,23 @@
+.ap-tabs { display: flex; background: #fff; padding: 12rpx 24rpx; gap: 16rpx; box-shadow: 0 2rpx 12rpx rgba(16,24,40,.04); }
+.ap-tab { flex: 1; text-align: center; padding: 20rpx 0; font-size: 27rpx; color: #98a2b3; border-radius: 14rpx; transition: all .2s; }
+.ap-tab.on { color: #fff; font-weight: 700; background: linear-gradient(135deg,#3b5bdb,#6b8afd); box-shadow: 0 6rpx 16rpx rgba(59,91,219,.3); }
+
+.ap-list { height: calc(100vh - 110rpx); padding: 16rpx 24rpx; }
+.ap-card { background: #fff; border-radius: 20rpx; padding: 26rpx; margin-bottom: 16rpx; box-shadow: 0 2rpx 8rpx rgba(16,24,40,.04), 0 8rpx 24rpx rgba(16,24,40,.05); }
+.ap-top { display: flex; align-items: center; gap: 14rpx; margin-bottom: 14rpx; }
+.ap-action { font-size: 21rpx; font-weight: 700; padding: 5rpx 16rpx; border-radius: 8rpx; color: #fff; }
+.ap-create { background: #12b76a; }
+.ap-edit { background: #f79009; }
+.ap-delete { background: #f04438; }
+.ap-module { font-size: 27rpx; font-weight: 700; color: #101828; flex: 1; }
+.ap-status { font-size: 21rpx; padding: 5rpx 16rpx; border-radius: 20rpx; font-weight: 600; }
+.status-pending { background: #fef3e2; color: #f79009; }
+.status-approved { background: #e7f8f0; color: #12b76a; }
+.status-rejected { background: #fdecec; color: #f04438; }
+.ap-summary { font-size: 26rpx; color: #344054; margin-bottom: 12rpx; line-height: 1.5; }
+.ap-meta { display: flex; justify-content: space-between; font-size: 22rpx; color: #98a2b3; }
+.ap-comment { margin-top: 12rpx; padding-top: 12rpx; border-top: 1rpx solid #f2f4f7; font-size: 22rpx; color: #667085; }
+.ap-actions { display: flex; gap: 16rpx; margin-top: 20rpx; padding-top: 18rpx; border-top: 1rpx solid #f2f4f7; }
+.ap-btn { flex: 1; text-align: center; padding: 18rpx 0; border-radius: 12rpx; font-size: 27rpx; font-weight: 600; }
+.ap-btn.reject { background: #fdecec; color: #f04438; }
+.ap-btn.approve { background: linear-gradient(135deg,#12b76a,#34d399); color: #fff; }

@@ -1,0 +1,40 @@
+<wxs src="../../utils/util.wxs" module="util"/>
+<view class="page-wrap">
+  <!-- 顶部切换 -->
+  <view class="ap-tabs">
+    <view class="ap-tab {{tab==='todo'?'on':''}}" bindtap="switchTab" data-tab="todo">待我审批</view>
+    <view class="ap-tab {{tab==='mine'?'on':''}}" bindtap="switchTab" data-tab="mine">我发起的</view>
+  </view>
+
+  <scroll-view scroll-y class="ap-list" enhanced show-scrollbar="{{false}}">
+    <view wx:if="{{loading}}" class="loading-wrap"><text class="loading-text">加载中…</text></view>
+    <view wx:elif="{{list.length===0}}" class="empty-wrap">
+      <view class="empty-icon">✅</view>
+      <view class="empty-text">{{tab==='todo' ? '没有待审批事项' : '暂无发起记录'}}</view>
+    </view>
+
+    <view wx:for="{{list}}" wx:key="id" class="ap-card anim-fadeup" style="animation-delay:{{index<12?index*0.04:0}}s">
+      <view class="ap-top">
+        <view class="ap-action ap-{{item.action}}">{{item.action_cn}}</view>
+        <view class="ap-module">{{item.module_label}}</view>
+        <view class="ap-status status-{{item.status}}">
+          {{item.status==='pending'?'待审批':(item.status==='approved'?'已通过':'已驳回')}}
+        </view>
+      </view>
+      <view class="ap-summary">{{item.summary}}</view>
+      <view class="ap-meta">
+        <text>申请人：{{item.applicant_name}}</text>
+        <text>{{util.formatDateTime(item.created_at)}}</text>
+      </view>
+      <view wx:if="{{item.status!=='pending' && item.review_comment}}" class="ap-comment">
+        审批意见：{{item.review_comment}}（{{item.reviewer_name}}）
+      </view>
+      <!-- 待我审批：操作按钮 -->
+      <view wx:if="{{tab==='todo' && item.status==='pending'}}" class="ap-actions">
+        <view class="ap-btn reject" catchtap="reject" data-id="{{item.id}}">驳回</view>
+        <view class="ap-btn approve" catchtap="approve" data-id="{{item.id}}" data-summary="{{item.summary}}">通过</view>
+      </view>
+    </view>
+    <view style="height:60rpx"></view>
+  </scroll-view>
+</view>

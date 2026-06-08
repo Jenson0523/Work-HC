@@ -1,0 +1,98 @@
+<scroll-view scroll-y style="height:100vh;background:#f5f7fb" enhanced show-scrollbar="{{false}}">
+  <view class="mng-page">
+
+    <!-- 用户信息卡 -->
+    <view class="user-card anim-fadein">
+      <view class="uc-orb"></view>
+      <view class="uc-avatar">{{user.name ? user.name[0] : 'U'}}</view>
+      <view class="uc-info">
+        <view class="uc-name">{{user.name || user.username}}</view>
+        <view class="uc-role">{{user.role_name || '未分配角色'}}</view>
+      </view>
+    </view>
+
+    <!-- 导出中心 -->
+    <view wx:if="{{groups.length}}" class="section-head"><view class="sh-bar"></view><view class="sh-title">数据导出中心</view></view>
+    <view wx:for="{{groups}}" wx:key="title" wx:for-item="g" class="exp-group anim-fadeup">
+      <view class="eg-head"><view class="eg-dot" style="background:{{g.color}}"></view><text class="eg-title">{{g.title}}</text></view>
+      <view class="card eg-card">
+        <view wx:for="{{g.items}}" wx:key="module" wx:for-item="it" class="exp-row">
+          <view class="exp-name">{{it.name}}</view>
+          <view class="exp-btns">
+            <view class="exp-b xls" data-module="{{it.module}}" bindtap="exportExcel">Excel</view>
+            <view class="exp-b doc" data-module="{{it.module}}" bindtap="exportWord">Word</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 数据分析 -->
+    <view wx:if="{{canStats}}" class="section-head"><view class="sh-bar"></view><view class="sh-title">数据分析</view></view>
+    <view wx:if="{{canStats}}" class="card menu-card anim-fadeup" bindtap="goStats">
+      <view class="menu-row">
+        <view class="menu-ic" style="background:#eef1fe">📊</view>
+        <view class="menu-info"><view class="menu-t">财务分析报表</view><view class="menu-d">收支构成 · 月度趋势 · 类别排行</view></view>
+        <view class="menu-arrow">›</view>
+      </view>
+    </view>
+
+    <!-- 审批管理 -->
+    <view class="section-head"><view class="sh-bar"></view><view class="sh-title">审批管理</view></view>
+    <view class="card menu-card anim-fadeup">
+      <view class="menu-row" bindtap="goApproval">
+        <view class="menu-ic" style="background:#fff0e6">📋</view>
+        <view class="menu-info"><view class="menu-t">审批中心</view><view class="menu-d">待我审批 / 我发起的</view></view>
+        <view wx:if="{{pendingCount>0}}" class="menu-badge">{{pendingCount}}</view>
+        <view wx:else class="menu-arrow">›</view>
+      </view>
+      <view wx:if="{{canApprovalCfg}}" class="menu-line"></view>
+      <view wx:if="{{canApprovalCfg}}" class="menu-row" bindtap="goApprovalConfig">
+        <view class="menu-ic" style="background:#eef1fe">🧩</view>
+        <view class="menu-info"><view class="menu-t">审批配置</view><view class="menu-d">设置各模块的审批规则与审批人</view></view>
+        <view class="menu-arrow">›</view>
+      </view>
+    </view>
+
+    <!-- 系统管理 -->
+    <view wx:if="{{canUsers || canRoles}}" class="section-head"><view class="sh-bar"></view><view class="sh-title">系统管理</view></view>
+    <view wx:if="{{canUsers || canRoles}}" class="card menu-card anim-fadeup">
+      <view wx:if="{{canUsers}}" class="menu-row" bindtap="goUsers">
+        <view class="menu-ic" style="background:#e7f8f0">👥</view>
+        <view class="menu-info"><view class="menu-t">用户管理</view><view class="menu-d">新增员工 · 分配角色 · 重置密码</view></view>
+        <view class="menu-arrow">›</view>
+      </view>
+      <view wx:if="{{canUsers && canRoles}}" class="menu-line"></view>
+      <view wx:if="{{canRoles}}" class="menu-row" bindtap="goRoles">
+        <view class="menu-ic" style="background:#fef0f0">🛡️</view>
+        <view class="menu-info"><view class="menu-t">角色权限</view><view class="menu-d">创建角色 · 分配模块操作权限</view></view>
+        <view class="menu-arrow">›</view>
+      </view>
+    </view>
+
+    <!-- 账号 -->
+    <view class="section-head"><view class="sh-bar"></view><view class="sh-title">账号设置</view></view>
+    <view class="card menu-card anim-fadeup">
+      <view class="menu-row" bindtap="goChangePwd">
+        <view class="menu-ic" style="background:#fff6e6">🔑</view>
+        <view class="menu-info"><view class="menu-t">修改密码</view><view class="menu-d">定期更换更安全</view></view>
+        <view class="menu-arrow">›</view>
+      </view>
+      <view class="menu-line"></view>
+      <view class="menu-row" bindtap="copyUrl">
+        <view class="menu-ic" style="background:#eef4ff">🔗</view>
+        <view class="menu-info"><view class="menu-t">服务器地址</view><view class="menu-d url-text">{{serverUrl}}</view></view>
+        <view class="menu-copy">复制</view>
+      </view>
+      <view class="menu-line"></view>
+      <view class="menu-row" bindtap="about">
+        <view class="menu-ic" style="background:#f2f4f7">ℹ️</view>
+        <view class="menu-info"><view class="menu-t">关于系统</view><view class="menu-d">版本信息</view></view>
+        <view class="menu-arrow">›</view>
+      </view>
+    </view>
+
+    <view class="logout-btn" bindtap="logout">退出登录</view>
+    <view class="mng-footer">助企腾飞 · 企业运营管理平台 v2.0</view>
+    <view style="height:60rpx"></view>
+  </view>
+</scroll-view>

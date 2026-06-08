@@ -1,0 +1,126 @@
+<wxs src="../../utils/util.wxs" module="util"/>
+<scroll-view scroll-y style="height:100vh;background:#f5f7fb" enhanced show-scrollbar="{{false}}">
+
+  <!-- HERO -->
+  <view class="hero anim-fadein">
+    <view class="hero-orb orb1"></view>
+    <view class="hero-orb orb2"></view>
+    <view class="hero-inner">
+      <view class="hero-top">
+        <view class="brand">
+          <view class="brand-mark">YD</view>
+          <view>
+            <view class="brand-name">助企腾飞</view>
+            <view class="brand-sub">企业运营管理平台</view>
+          </view>
+        </view>
+        <view class="hero-gear" bindtap="goManage">⚙︎</view>
+      </view>
+
+      <view class="hero-greeting">
+        <text class="greet-text">{{greeting}}{{userName ? '，' + userName : ''}}</text>
+        <text class="greet-date">{{today}} · {{weekday}}</text>
+      </view>
+
+      <view class="kpi-row">
+        <view class="kpi" bindtap="goKpi" data-target="enterprises" hover-class="kpi-hover"><view class="kpi-n">{{stats.enterprises||0}}</view><view class="kpi-l">合作企业 ›</view></view>
+        <view class="kpi-d"></view>
+        <view class="kpi" bindtap="goKpi" data-target="projects" hover-class="kpi-hover"><view class="kpi-n">{{stats.projects||0}}</view><view class="kpi-l">在建项目 ›</view></view>
+        <view class="kpi-d"></view>
+        <view class="kpi" bindtap="goKpi" data-target="machinery" hover-class="kpi-hover"><view class="kpi-n hl">{{stats.activeMachinery||0}}</view><view class="kpi-l">在场机械 ›</view></view>
+        <view class="kpi-d"></view>
+        <view class="kpi" bindtap="goKpi" data-target="attendance" hover-class="kpi-hover"><view class="kpi-n hl">{{stats.todayCheckin||0}}</view><view class="kpi-l">今日打卡 ›</view></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 余额卡（需财务查看权限） -->
+  <view wx:if="{{perm.finance}}" class="balance-card anim-fadeup" bindtap="goStats">
+    <view class="bc-head">
+      <text class="bc-label">总收支余额（元）</text>
+      <text class="bc-link">财务分析 ›</text>
+    </view>
+    <view class="bc-amount {{(stats.balance||0)<0?'neg':''}}">¥ {{util.fmtMoney(stats.balance)}}</view>
+    <view class="bc-foot">
+      <view class="bc-mini"><view class="bc-bar in"></view><text class="bc-mini-l">收入</text><text class="bc-mini-v inc">¥{{util.fmtMoney(stats.income)}}</text></view>
+      <view class="bc-mini"><view class="bc-bar out"></view><text class="bc-mini-l">支出</text><text class="bc-mini-v exp">¥{{util.fmtMoney(stats.expense)}}</text></view>
+    </view>
+  </view>
+
+  <!-- 快捷操作 -->
+  <block wx:if="{{perm.anyQuick}}">
+    <view class="section-head"><view class="sh-bar"></view><view class="sh-title">快速操作</view></view>
+    <view class="quick-row">
+      <view wx:if="{{perm.qCheckin}}" class="quick anim-fadeup" bindtap="goCheckin">
+        <view class="quick-ic" style="background:linear-gradient(135deg,#eef1fe,#dbe3ff)">📍</view><view class="quick-t">机械打卡</view>
+      </view>
+      <view wx:if="{{perm.qFuel}}" class="quick anim-fadeup" style="animation-delay:.05s" bindtap="goFuel">
+        <view class="quick-ic" style="background:linear-gradient(135deg,#fff1e6,#ffe2cc)">⛽</view><view class="quick-t">油料入库</view>
+      </view>
+      <view wx:if="{{perm.qMeasure}}" class="quick anim-fadeup" style="animation-delay:.1s" bindtap="goMeasure">
+        <view class="quick-ic" style="background:linear-gradient(135deg,#e6f8f0,#ccf0e0)">📐</view><view class="quick-t">工程计量</view>
+      </view>
+      <view wx:if="{{perm.qTxn}}" class="quick anim-fadeup" style="animation-delay:.15s" bindtap="goTransaction">
+        <view class="quick-ic" style="background:linear-gradient(135deg,#f0ebff,#e0d4ff)">💳</view><view class="quick-t">收支登记</view>
+      </view>
+    </view>
+  </block>
+
+  <!-- 功能模块 -->
+  <view class="section-head"><view class="sh-bar"></view><view class="sh-title">功能模块</view></view>
+  <view class="mod-grid">
+    <view wx:if="{{perm.customer}}" class="mod anim-scalein" bindtap="goCustomer">
+      <view class="mod-ic c-blue">🏢</view><view class="mod-name">客户管理</view><view class="mod-desc">企业 · 项目 · 班组</view>
+    </view>
+    <view wx:if="{{perm.asset}}" class="mod anim-scalein" style="animation-delay:.05s" bindtap="goAsset">
+      <view class="mod-ic c-cyan">🚛</view><view class="mod-name">资产管理</view><view class="mod-desc">进退场 · 转运 · 补录</view>
+    </view>
+    <view wx:if="{{perm.production}}" class="mod anim-scalein" style="animation-delay:.1s" bindtap="goProduction">
+      <view class="mod-ic c-green">⚙️</view><view class="mod-name">生产管理</view><view class="mod-desc">在岗 · 油料 · 计量</view>
+    </view>
+    <view wx:if="{{perm.finance}}" class="mod anim-scalein" style="animation-delay:.15s" bindtap="goFinance">
+      <view class="mod-ic c-purple">💰</view><view class="mod-name">财务管理</view><view class="mod-desc">收支 · 核算 · 记账</view>
+    </view>
+  </view>
+
+  <!-- 进行中项目 -->
+  <view wx:if="{{perm.customer}}" class="section-head"><view class="sh-bar"></view><view class="sh-title">进行中项目</view><text class="sh-more" bindtap="goCustomer">全部 ›</text></view>
+  <view wx:if="{{perm.customer}}" class="home-block">
+    <view wx:if="{{recentProjects.length===0}}" class="empty-wrap" style="padding:50rpx 0"><view class="empty-icon">📋</view><view class="empty-text">暂无进行中项目</view></view>
+    <view wx:for="{{recentProjects}}" wx:key="id" class="proj-card anim-fadeup" style="animation-delay:{{index*0.05}}s">
+      <view class="proj-top">
+        <view class="proj-name">{{item.project_name}}</view>
+        <view class="item-badge {{util.statusBadgeClass(item.status)}}">{{item.status}}</view>
+      </view>
+      <view class="proj-meta">
+        <text class="pm">🏢 {{item.company_name||'-'}}</text>
+        <text class="pm">👤 {{item.manager||'-'}}</text>
+      </view>
+      <view class="proj-dates">
+        <view class="pd"><text class="pd-l">开工</text><text class="pd-v">{{item.start_date||'-'}}</text></view>
+        <view class="pd-s"></view>
+        <view class="pd"><text class="pd-l">完工</text><text class="pd-v">{{item.planned_end_date||'-'}}</text></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 最近收支 -->
+  <view wx:if="{{perm.finance}}" class="section-head"><view class="sh-bar"></view><view class="sh-title">最近收支</view><text class="sh-more" bindtap="goFinance">全部 ›</text></view>
+  <view wx:if="{{perm.finance}}" class="home-block" style="padding-bottom:160rpx">
+    <view wx:if="{{recentTransactions.length===0}}" class="empty-wrap" style="padding:50rpx 0"><view class="empty-icon">💰</view><view class="empty-text">暂无记录</view></view>
+    <view class="txn-card">
+      <view wx:for="{{recentTransactions}}" wx:key="id" class="txn anim-fadein" style="animation-delay:{{index*0.04}}s">
+        <view class="txn-l">
+          <view class="txn-dot {{item.trans_type==='收入'?'in':'out'}}"></view>
+          <view class="txn-info">
+            <view class="txn-name">{{item.summary||item.transaction_no}}</view>
+            <view class="txn-sub">{{item.transaction_date}} · {{item.operator}}</view>
+          </view>
+        </view>
+        <view class="txn-amt {{item.trans_type==='收入'?'inc':'exp'}}">{{item.trans_type==='收入'?'+':'-'}}{{util.fmtMoney(item.amount)}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view style="height:160rpx"></view>
+</scroll-view>

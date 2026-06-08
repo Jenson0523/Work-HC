@@ -1,0 +1,37 @@
+<view class="login-page">
+  <view class="lp-bg">
+    <view class="lp-orb o1"></view>
+    <view class="lp-orb o2"></view>
+  </view>
+
+  <view class="lp-brand anim-fadeup">
+    <view class="lp-logo">YD</view>
+    <view class="lp-name">助企腾飞</view>
+    <view class="lp-slogan">企业运营管理平台</view>
+  </view>
+
+  <view class="lp-card anim-fadeup" style="animation-delay:.1s">
+    <view class="lp-title">账号登录</view>
+
+    <view class="lp-field">
+      <text class="lp-ic">👤</text>
+      <input class="lp-input" placeholder="请输入账号" placeholder-class="lp-ph"
+        value="{{username}}" bindinput="onUser" confirm-type="next"/>
+    </view>
+
+    <view class="lp-field">
+      <text class="lp-ic">🔒</text>
+      <input class="lp-input" placeholder="请输入密码" placeholder-class="lp-ph"
+        password="{{!showPwd}}" value="{{password}}" bindinput="onPwd" confirm-type="done" bindconfirm="onLogin"/>
+      <text class="lp-eye" bindtap="togglePwd">{{showPwd ? '🙈' : '👁'}}</text>
+    </view>
+
+    <button class="lp-btn {{loading?'loading':''}}" bindtap="onLogin" disabled="{{loading}}">
+      {{loading ? '登录中...' : '登 录'}}
+    </button>
+
+    <view class="lp-tip">默认账号 admin / admin123</view>
+  </view>
+
+  <view class="lp-footer">助企腾飞 · v2.0</view>
+</view>

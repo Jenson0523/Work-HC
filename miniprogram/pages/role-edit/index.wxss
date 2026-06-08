@@ -1,0 +1,27 @@
+.re-page { padding: 24rpx; }
+.re-base { padding: 8rpx 30rpx; margin-bottom: 20rpx; }
+.scope-hint { font-size: 21rpx; color: #98a2b3; margin-top: 12rpx; line-height: 1.5; }
+
+.re-toolbar { display: flex; align-items: center; justify-content: space-between; padding: 8rpx 8rpx 16rpx; }
+.re-tt { font-size: 28rpx; font-weight: 800; color: #101828; }
+.re-quick { display: flex; gap: 12rpx; }
+.rq-btn { font-size: 23rpx; color: #3b5bdb; background: #eef1fe; padding: 8rpx 24rpx; border-radius: 30rpx; font-weight: 600; }
+
+.grp-card { margin-bottom: 18rpx; padding: 24rpx 28rpx; }
+.grp-title { font-size: 25rpx; font-weight: 800; color: #3b5bdb; padding-left: 14rpx; border-left: 5rpx solid #3b5bdb; margin-bottom: 8rpx; }
+.mod-block { padding: 20rpx 0; border-bottom: 1rpx solid #f2f4f7; }
+.mod-block:last-child { border-bottom: none; }
+.mb-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16rpx; }
+.mb-name { font-size: 27rpx; font-weight: 600; color: #344054; }
+.mb-all { font-size: 21rpx; color: #3b5bdb; background: #eef1fe; padding: 6rpx 20rpx; border-radius: 20rpx; }
+.mb-chips { display: flex; flex-wrap: wrap; gap: 14rpx; }
+.chip {
+  font-size: 24rpx; color: #667085; background: #f5f7fb;
+  padding: 12rpx 30rpx; border-radius: 12rpx; border: 1rpx solid #eaecf0;
+  transition: all .15s;
+}
+.chip.on {
+  color: #fff; background: linear-gradient(135deg, #3b5bdb, #6b8afd);
+  border-color: #3b5bdb; font-weight: 600;
+  box-shadow: 0 4rpx 12rpx rgba(59,91,219,.3);
+}

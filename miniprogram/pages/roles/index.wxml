@@ -1,0 +1,30 @@
+<view class="page-wrap">
+  <view class="toolbar" style="padding-top:24rpx">
+    <view class="toolbar-count">共 <text class="tc-num">{{list.length}}</text> 个角色</view>
+  </view>
+
+  <scroll-view scroll-y class="list-wrap" enhanced show-scrollbar="{{false}}">
+    <view wx:for="{{list}}" wx:key="id" class="card role-item anim-fadeup" style="animation-delay:{{index*0.05}}s">
+      <view class="ri-top">
+        <view class="ri-icon">🛡️</view>
+        <view class="ri-main">
+          <view class="ri-name">{{item.name}}
+            <text wx:if="{{item.is_system}}" class="ri-sys">系统内置</text>
+          </view>
+          <view class="ri-desc">{{item.description || '暂无说明'}}</view>
+        </view>
+      </view>
+      <view class="ri-meta">
+        <view class="ri-tag perm">{{item.permLabel}}</view>
+        <view class="ri-tag user">{{item.user_count}} 名用户</view>
+      </view>
+      <view wx:if="{{perm.edit || perm.delete}}" class="ri-actions">
+        <view wx:if="{{perm.edit}}" class="ra-btn edit" catchtap="edit" data-id="{{item.id}}">编辑权限</view>
+        <view wx:if="{{perm.delete && !item.is_system}}" class="ra-btn del" catchtap="del" data-id="{{item.id}}" data-name="{{item.name}}">删除</view>
+      </view>
+    </view>
+    <view style="height:160rpx"></view>
+  </scroll-view>
+
+  <view wx:if="{{perm.create}}" class="fab" bindtap="add"><text>＋</text></view>
+</view>

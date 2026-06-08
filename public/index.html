@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>助企腾飞管理系统</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<style>
+:root {
+  --sidebar-w: 240px;
+  --primary: #1a56db;
+  --sidebar-bg: #1e2a3a;
+  --sidebar-text: #c8d3e0;
+  --sidebar-hover: #2d3f56;
+  --sidebar-active: #1a56db;
+}
+body { background: #f0f4f8; font-family: 'Microsoft YaHei', sans-serif; }
+#sidebar {
+  width: var(--sidebar-w); min-height: 100vh; background: var(--sidebar-bg);
+  position: fixed; top: 0; left: 0; z-index: 100; overflow-y: auto;
+  transition: transform .3s;
+}
+#sidebar .brand {
+  padding: 20px 16px 16px; border-bottom: 1px solid #2d3f56;
+  color: #fff; font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 10px;
+}
+#sidebar .brand i { color: #60a5fa; font-size: 22px; }
+.nav-module { padding: 8px 0; }
+.nav-module-title {
+  padding: 6px 16px; font-size: 11px; color: #64748b; text-transform: uppercase;
+  letter-spacing: .8px; font-weight: 600;
+}
+.nav-item a {
+  display: flex; align-items: center; gap: 10px; padding: 9px 16px 9px 28px;
+  color: var(--sidebar-text); text-decoration: none; font-size: 13.5px;
+  border-radius: 0; transition: background .15s, color .15s;
+}
+.nav-item a:hover { background: var(--sidebar-hover); color: #e2e8f0; }
+.nav-item a.active { background: var(--sidebar-active); color: #fff; font-weight: 600; }
+.nav-item a i { font-size: 15px; width: 18px; text-align: center; }
+.nav-parent > a {
+  padding-left: 16px; font-size: 13px; color: #94a3b8; font-weight: 600; cursor: default;
+}
+.nav-parent > a:hover { background: none; color: #94a3b8; }
+#main { margin-left: var(--sidebar-w); min-height: 100vh; }
+#topbar {
+  background: #fff; border-bottom: 1px solid #e2e8f0; padding: 0 24px;
+  height: 56px; display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0; z-index: 99;
+}
+#topbar h1 { font-size: 17px; font-weight: 700; color: #1e293b; margin: 0; }
+#content { padding: 24px; }
+.card { border: none; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.card-header { background: #fff; border-bottom: 1px solid #f1f5f9; font-weight: 700; font-size: 14px; padding: 14px 20px; }
+.stat-card { border-radius: 10px; padding: 20px; color: #fff; }
+.stat-card .icon { font-size: 32px; opacity: .8; }
+.stat-card .label { font-size: 12px; opacity: .85; margin-top: 4px; }
+.stat-card .value { font-size: 28px; font-weight: 700; }
+.bg-blue { background: linear-gradient(135deg, #1a56db, #3b82f6); }
+.bg-green { background: linear-gradient(135deg, #059669, #34d399); }
+.bg-orange { background: linear-gradient(135deg, #d97706, #fbbf24); }
+.bg-red { background: linear-gradient(135deg, #dc2626, #f87171); }
+.bg-purple { background: linear-gradient(135deg, #7c3aed, #a78bfa); }
+.bg-teal { background: linear-gradient(135deg, #0d9488, #2dd4bf); }
+.table th { font-size: 12.5px; color: #64748b; font-weight: 600; white-space: nowrap; background: #f8fafc; }
+.table td { font-size: 13px; vertical-align: middle; }
+.table-hover tbody tr:hover { background: #f0f9ff; }
+.btn-action { padding: 2px 8px; font-size: 12px; }
+.badge-status { font-size: 11px; padding: 3px 8px; border-radius: 20px; }
+.page-section { display: none; }
+.page-section.active { display: block; }
+.search-bar { max-width: 320px; }
+.modal-header { background: #f8fafc; }
+.form-label { font-size: 13px; font-weight: 600; color: #374151; }
+.form-control, .form-select { font-size: 13px; }
+.pagination .page-link { font-size: 13px; }
+.empty-state { text-align: center; padding: 60px 20px; color: #94a3b8; }
+.empty-state i { font-size: 48px; }
+#toast-container { position: fixed; bottom: 24px; right: 24px; z-index: 9999; }
+.toast { min-width: 260px; }
+.table-responsive { border-radius: 8px; }
+.filter-bar { background: #f8fafc; border-radius: 8px; padding: 12px 16px; margin-bottom: 16px; }
+</style>
+</head>
+<body>
+
+<!-- 侧边栏 -->
+<div id="sidebar">
+  <div class="brand"><i class="bi bi-building-fill-gear"></i>助企腾飞管理系统</div>
+  <div class="nav-module">
+    <div class="nav-module-title">总览</div>
+    <div class="nav-item"><a href="#" onclick="showPage('dashboard')" data-page="dashboard"><i class="bi bi-speedometer2"></i>仪表盘</a></div>
+  </div>
+  <div class="nav-module">
+    <div class="nav-module-title">一、客户管理</div>
+    <div class="nav-item"><a href="#" onclick="showPage('enterprises')" data-page="enterprises"><i class="bi bi-building"></i>企业信息</a></div>
+    <div class="nav-item"><a href="#" onclick="showPage('projects')" data-page="projects"><i class="bi bi-folder2-open"></i>项目档案</a></div>
+    <div class="nav-item"><a href="#" onclick="showPage('teams')" data-page="teams"><i class="bi bi-people"></i>班组信息</a></div>
+  </div>
+  <div class="nav-module">
+    <div class="nav-module-title">二、资产管理</div>
+    <div class="nav-item"><a href="#" onclick="showPage('machinery')" data-page="machinery"><i class="bi bi-truck"></i>机械进场</a></div>
+    <div class="nav-item"><a href="#" onclick="showPage('machinery_transfer')" data-page="machinery_transfer"><i class="bi bi-arrow-left-right"></i>转运点申请</a></div>
+    <div class="nav-item"><a href="#" onclick="showPage('machinery_supplement')" data-page="machinery_supplement"><i class="bi bi-pencil-square"></i>机械基础补录</a></div>
+    <div class="nav-item"><a href="#" onclick="showPage('machinery_exit')" data-page="machinery_exit"><i class="bi bi-box-arrow-right"></i>机械退场</a></div>
+  </div>
+  <div class="nav-module">
+    <div class="nav-module-title">三、生产管理</div>
+    <div class="nav-item"><a href="#" onclick="showPage('attendance_logs')" data-page="attendance_logs"><i class="bi bi-clock-history"></i>在岗日志</a></div>
+    <div class="nav-item"><a href="#" onclick="showPage('fuel_receipts')" data-page="fuel_receipts"><i class="bi bi-fuel-pump"></i>油料入库</a></div>
+    <div class="nav-item"><a href="#" onclick="showPage('fuel_measurements')" data-page="fuel_measurements"><i class="bi bi-droplet-half"></i>油量计量</a></div>
+    <div class="nav-item"><a href="#" onclick="showPage('project_measurements')" data-page="project_measurements"><i class="bi bi-rulers"></i>工程计量</a></div>
+  </div>
+  <div class="nav-module">
+    <div class="nav-module-title">四、财务管理</div>
+    <div class="nav-item"><a href="#" onclick="showPage('finance_transactions')" data-page="finance_transactions"><i class="bi bi-currency-yen"></i>财务收支</a></div>
+    <div class="nav-item"><a href="#" onclick="showPage('finance_accounts')" data-page="finance_accounts"><i class="bi bi-calculator"></i>财务核算</a></div>
+    <div class="nav-item"><a href="#" onclick="showPage('finance_bookkeeping')" data-page="finance_bookkeeping"><i class="bi bi-journal-bookmark"></i>财务记账</a></div>
+    <div class="nav-item"><a href="#" onclick="showPage('finance_stats')" data-page="finance_stats"><i class="bi bi-bar-chart-line"></i>财务统计</a></div>
+  </div>
+</div>
+
+<!-- 主内容区 -->
+<div id="main">
+  <div id="topbar">
+    <h1 id="page-title">仪表盘</h1>
+    <div class="d-flex align-items-center gap-3">
+      <span class="text-muted small" id="current-time"></span>
+      <span class="badge bg-primary">v1.0</span>
+    </div>
+  </div>
+  <div id="content">
+
+    <!-- 仪表盘 -->
+    <div id="page-dashboard" class="page-section active">
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-4 col-lg-2">
+          <div class="stat-card bg-blue"><div class="icon"><i class="bi bi-building"></i></div><div class="value" id="stat-enterprises">-</div><div class="label">合作企业</div></div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <div class="stat-card bg-green"><div class="icon"><i class="bi bi-folder2-open"></i></div><div class="value" id="stat-projects">-</div><div class="label">项目总数</div></div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <div class="stat-card bg-purple"><div class="icon"><i class="bi bi-people"></i></div><div class="value" id="stat-teams">-</div><div class="label">班组总数</div></div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <div class="stat-card bg-orange"><div class="icon"><i class="bi bi-truck"></i></div><div class="value" id="stat-machinery">-</div><div class="label">机械总数</div></div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <div class="stat-card bg-teal"><div class="icon"><i class="bi bi-activity"></i></div><div class="value" id="stat-active">-</div><div class="label">在场机械</div></div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <div class="stat-card bg-red"><div class="icon"><i class="bi bi-currency-yen"></i></div><div class="value" id="stat-balance">-</div><div class="label">收支余额(元)</div></div>
+        </div>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="card">
+            <div class="card-header"><i class="bi bi-folder2-open me-2 text-primary"></i>最近项目</div>
+            <div class="card-body p-0">
+              <table class="table table-hover mb-0">
+                <thead><tr><th>项目名称</th><th>所属企业</th><th>状态</th><th>开工日期</th></tr></thead>
+                <tbody id="dash-projects"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card">
+            <div class="card-header"><i class="bi bi-currency-yen me-2 text-success"></i>最近收支</div>
+            <div class="card-body p-0">
+              <table class="table table-hover mb-0">
+                <thead><tr><th>单号</th><th>类型</th><th>摘要</th><th>金额</th><th>日期</th></tr></thead>
+                <tbody id="dash-transactions"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 企业信息 -->
+    <div id="page-enterprises" class="page-section">
+      <div class="card">
+        <div class="card-header d-flex align-items-center justify-content-between">
+          <span><i class="bi bi-building me-2 text-primary"></i>企业信息列表</span>
+          <button class="btn btn-primary btn-sm" onclick="openModal('enterprises')"><i class="bi bi-plus-lg me-1"></i>新增企业</button>
+        </div>
+        <div class="card-body">
+          <div class="filter-bar d-flex gap-2 align-items-center">
+            <input type="text" class="form-control search-bar" id="q-enterprises" placeholder="搜索企业名称、信用代码、法人...">
+            <button class="btn btn-outline-primary btn-sm" onclick="loadList('enterprises')"><i class="bi bi-search"></i></button>
+          </div>
+          <div class="table-responsive"><table class="table table-hover" id="tbl-enterprises">
+            <thead><tr><th>流水号</th><th>企业名称</th><th>统一社会信用代码</th><th>法定代表人</th><th>联系电话</th><th>开户银行</th><th>登记时间</th><th>操作</th></tr></thead>
+            <tbody id="body-enterprises"></tbody>
+          </table></div>
+          <div id="pg-enterprises" class="d-flex justify-content-between align-items-center mt-2"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 项目档案 -->
+    <div id="page-projects" class="page-section">
+      <div class="card">
+        <div class="card-header d-flex align-items-center justify-content-between">
+          <span><i class="bi bi-folder2-open me-2 text-success"></i>项目档案列表</span>
+          <button class="btn btn-primary btn-sm" onclick="openModal('projects')"><i class="bi bi-plus-lg me-1"></i>新增项目</button>
+        </div>
+        <div class="card-body">
+          <div class="filter-bar d-flex gap-2">
+            <input type="text" class="form-control search-bar" id="q-projects" placeholder="搜索项目名称、地点...">
+            <button class="btn btn-outline-primary btn-sm" onclick="loadList('projects')"><i class="bi bi-search"></i></button>
+          </div>
+          <div class="table-responsive"><table class="table table-hover">
+            <thead><tr><th>流水号</th><th>项目名称</th><th>所属企业</th><th>项目地点</th><th>状态</th><th>负责人</th><th>开工日期</th><th>计划完工</th><th>操作</th></tr></thead>
+            <tbody id="body-projects"></tbody>
+          </table></div>
+          <div id="pg-projects" class="d-flex justify-content-between align-items-center mt-2"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 班组信息 -->
+    <div id="page-teams" class="page-section">
+      <div class="card">
+        <div class="card-header d-flex align-items-center justify-content-between">
+          <span><i class="bi bi-people me-2 text-purple"></i>班组信息列表</span>
+          <button class="btn btn-primary btn-sm" onclick="openModal('teams')"><i class="bi bi-plus-lg me-1"></i>新增班组</button>
+        </div>
+        <div class="card-body">
+          <div class="filter-bar d-flex gap-2">
+            <input type="text" class="form-control search-bar" id="q-teams" placeholder="搜索班组名称、班组长...">
+            <button class="btn btn-outline-primary btn-sm" onclick="loadList('teams')"><i class="bi bi-search"></i></button>
+          </div>
+          <div class="table-responsive"><table class="table table-hover">
+            <thead><tr><th>流水号</th><th>班组名称</th><th>所属企业</th><th>所属项目</th><th>班组类型</th><th>班组组长</th><th>现场管理员</th><th>联系电话</th><th>操作</th></tr></thead>
+            <tbody id="body-teams"></tbody>
+          </table></div>
+          <div id="pg-teams" class="d-flex justify-content-between align-items-center mt-2"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 机械进场 -->
+    <div id="page-machinery" class="page-section">
+      <div class="card">
+        <div class="card-header d-flex align-items-center justify-content-between">
+          <span><i class="bi bi-truck me-2 text-warning"></i>机械进场管理</span>
+          <button class="btn btn-primary btn-sm" onclick="openModal('machinery')"><i class="bi bi-plus-lg me-1"></i>登记进场</button>
+        </div>
+        <div class="card-body">
+          <div class="filter-bar d-flex gap-2">
+            <input type="text" class="form-control search-bar" id="q-machinery" placeholder="搜索进场标识、设备类型、司机...">
+            <button class="btn btn-outline-primary btn-sm" onclick="loadList('machinery')"><i class="bi bi-search"></i></button>
+          </div>
+          <div class="table-responsive"><table class="table table-hover">
+            <thead><tr><th>进场标识</th><th>设备类型</th><th>权属</th><th>司机/使用人</th><th>所属项目</th><th>起运点</th><th>进场时间</th><th>状态</th><th>操作</th></tr></thead>
+            <tbody id="body-machinery"></tbody>
+          </table></div>
+          <div id="pg-machinery" class="d-flex justify-content-between align-items-center mt-2"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 转运点申请 -->
+    <div id="page-machinery_transfer" class="page-section">
+      <div class="card">
+        <div class="card-header d-flex align-items-center justify-content-between">
+          <span><i class="bi bi-arrow-left-right me-2 text-info"></i>转运点申请</span>
+          <button class="btn btn-primary btn-sm" onclick="openModal('machinery_transfer')"><i class="bi bi-plus-lg me-1"></i>新增申请</button>
+        </div>
+        <div class="card-body">
+          <div class="filter-bar d-flex gap-2">
+            <input type="text" class="form-control search-bar" id="q-machinery_transfer" placeholder="搜索申请标识、机械标识...">
+            <button class="btn btn-outline-primary btn-sm" onclick="loadList('machinery_transfer')"><i class="bi bi-search"></i></button>
+          </div>
+          <div class="table-responsive"><table class="table table-hover">
+            <thead><tr><th>申请标识</th><th>机械进场号</th><th>设备类型</th><th>司机</th><th>当前起运点</th><th>申请转换</th><th>状态</th><th>申请时间</th><th>操作</th></tr></thead>
+            <tbody id="body-machinery_transfer"></tbody>
+          </table></div>
+          <div id="pg-machinery_transfer" class="d-flex justify-content-between align-items-center mt-2"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 机械基础补录 -->
+    <div id="page-machinery_supplement" class="page-section">
+      <div class="card">
+        <div class="card-header d-flex align-items-center justify-content-between">
+          <span><i class="bi bi-pencil-square me-2 text-secondary"></i>机械基础补录</span>
+          <button class="btn btn-primary btn-sm" onclick="openModal('machinery_supplement')"><i class="bi bi-plus-lg me-1"></i>新增补录</button>
+        </div>
+        <div class="card-body">
+          <div class="filter-bar d-flex gap-2">
+            <input type="text" class="form-control search-bar" id="q-machinery_supplement" placeholder="搜索补录标识、机械进场号...">
+            <button class="btn btn-outline-primary btn-sm" onclick="loadList('machinery_supplement')"><i class="bi bi-search"></i></button>
+          </div>
+          <div class="table-responsive"><table class="table table-hover">
+            <thead><tr><th>补录标识</th><th>机械进场号</th><th>设备类型</th><th>司机</th><th>发票</th><th>合同</th><th>保险单</th><th>行驶证</th><th>补录时间</th><th>操作</th></tr></thead>
+            <tbody id="body-machinery_supplement"></tbody>
+          </table></div>
+          <div id="pg-machinery_supplement" class="d-flex justify-content-between align-items-center mt-2"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 机械退场 -->
+    <div id="page-machinery_exit" class="page-section">
+      <div class="card">
+        <div class="card-header d-flex align-items-center justify-content-between">
+          <span><i class="bi bi-box-arrow-right me-2 text-danger"></i>机械退场</span>
+          <button class="btn btn-primary btn-sm" onclick="openModal('machinery_exit')"><i class="bi bi-plus-lg me-1"></i>登记退场</button>
+        </div>
+        <div class="card-body">
+          <div class="filter-bar d-flex gap-2">
+            <input type="text" class="form-control search-bar" id="q-machinery_exit" placeholder="搜索退场标识、机械进场号、矿山...">
+            <button class="btn btn-outline-primary btn-sm" onclick="loadList('machinery_exit')"><i class="bi bi-search"></i></button>
+          </div>
+          <div class="table-responsive"><table class="table table-hover">
+            <thead><tr><th>退场标识</th><th>机械进场号</th><th>矿山</th><th>所属项目</th><th>退场时间</th><th>退场原因</th><th>操作</th></tr></thead>
+            <tbody id="body-machinery_exit"></tbody>
+          </table></div>
+          <div id="pg-machinery_exit" class="d-flex justify-content-between align-items-center mt-2"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 在岗日志 -->
+    <div id="page-attendance_logs" class="page-section">
+      <div class="card">
+        <div class="card-header d-flex align-items-center justify-content-between">
+          <span><i class="bi bi-clock-history me-2 text-primary"></i>在岗日志</span>
+          <button class="btn btn-primary btn-sm" onclick="openModal('attendance_logs')"><i class="bi bi-plus-lg me-1"></i>新增打卡</button>
+        </div>
+        <div class="card-body">
+          <div class="filter-bar d-flex gap-2">
+            <input type="text" class="form-control search-bar" id="q-attendance_logs" placeholder="搜索打卡标识、机械进场号、司机...">
+            <button class="btn btn-outline-primary btn-sm" onclick="loadList('attendance_logs')"><i class="bi bi-search"></i></button>
+          </div>
+          <div class="table-responsive"><table class="table table-hover">
+            <thead><tr><th>打卡标识</th><th>机械进场号</th><th>设备类型</th><th>司机</th><th>打卡类型</th><th>打卡时间</th><th>是否退场</th><th>操作</th></tr></thead>
+            <tbody id="body-attendance_logs"></tbody>
+          </table></div>
+          <div id="pg-attendance_logs" class="d-flex justify-content-between align-items-center mt-2"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 油料入库 -->
+    <div id="page-fuel_receipts" class="page-section">
+      <div class="card">
+        <div class="card-header d-flex align-items-center justify-content-between">
+          <span><i class="bi bi-fuel-pump me-2 text-warning"></i>油料入库</span>
+          <button class="btn btn-primary btn-sm" onclick="openModal('fuel_receipts')"><i class="bi bi-plus-lg me-1"></i>新增入库</button>
+        </div>
+        <div class="card-body">
+          <div class="filter-bar d-flex gap-2">
+            <input type="text" class="form-control search-bar" id="q-fuel_receipts" placeholder="搜索入库单号、供应方、油品类型...">
+            <button class="btn btn-outline-primary btn-sm" onclick="loadList('fuel_receipts')"><i class="bi bi-search"></i></button>
+          </div>
+          <div class="table-responsive"><table class="table table-hover">
+            <thead><tr><th>入库单号</th><th>经办人</th><th>所属公司</th><th>油料供应方</th><th>油品类型</th><th>入库油库</th><th>入库总量(L)</th><th>验收方式</th><th>入库时间</th><th>操作</th></tr></thead>
+            <tbody id="body-fuel_receipts"></tbody>
+          </table></div>
+          <div id="pg-fuel_receipts" class="d-flex justify-content-between align-items-center mt-2"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 油量计量 -->
+    <div id="page-fuel_measurements" class="page-section">
+      <div class="card">
+        <div class="card-header d-flex align-items-center justify-content-between">
+          <span><i class="bi bi-droplet-half me-2 text-info"></i>油量计量</span>
+          <button class="btn btn-primary btn-sm" onclick="openModal('fuel_measurements')"><i class="bi bi-plus-lg me-1"></i>新增计量</button>
+        </div>
+        <div class="card-body">
+          <div class="filter-bar d-flex gap-2">
+            <input type="text" class="form-control search-bar" id="q-fuel_measurements" placeholder="搜索计量标识、车牌号、司机...">
+            <button class="btn btn-outline-primary btn-sm" onclick="loadList('fuel_measurements')"><i class="bi bi-search"></i></button>
+          </div>
+          <div class="table-responsive"><table class="table table-hover">
+            <thead><tr><th>计量标识</th><th>机械进场号</th><th>车牌号</th><th>设备类型</th><th>司机</th><th>加油油库</th><th>加油量(L)</th><th>计量时间</th><th>操作</th></tr></thead>
+            <tbody id="body-fuel_measurements"></tbody>
+          </table></div>
+          <div id="pg-fuel_measurements" class="d-flex justify-content-between align-items-center mt-2"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 工程计量 -->
+    <div id="page-project_measurements" class="page-section">
+      <div class="card">
+        <div class="card-header d-flex align-items-center justify-content-between">
+          <span><i class="bi bi-rulers me-2 text-success"></i>工程计量</span>
+          <button class="btn btn-primary btn-sm" onclick="openModal('project_measurements')"><i class="bi bi-plus-lg me-1"></i>新增计量</button>
+        </div>
+        <div class="card-body">
+          <div class="filter-bar d-flex gap-2">
+            <input type="text" class="form-control search-bar" id="q-project_measurements" placeholder="搜索计量标识、车牌号、卸货点...">
+            <button class="btn btn-outline-primary btn-sm" onclick="loadList('project_measurements')"><i class="bi bi-search"></i></button>
+          </div>
+          <div class="table-responsive"><table class="table table-hover">
+            <thead><tr><th>计量标识</th><th>机械进场号</th><th>卸货点</th><th>车牌号码</th><th>工程量</th><th>单位</th><th>计量时间</th><th>操作</th></tr></thead>
+            <tbody id="body-project_measurements"></tbody>
+          </table></div>
+          <div id="pg-project_measurements" class="d-flex justify-content-between align-items-center mt-2"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 财务收支 -->
+    <div id="page-finance_transactions" class="page-section">
+      <div class="card">
+        <div class="card-header d-flex align-items-center justify-content-between">
+          <span><i class="bi bi-currency-yen me-2 text-success"></i>财务收支</span>
+          <button class="btn btn-primary btn-sm" onclick="openModal('finance_transactions')"><i class="bi bi-plus-lg me-1"></i>新增收支</button>
+        </div>
+        <div class="card-body">
+          <div class="filter-bar d-flex gap-2 flex-wrap">
+            <input type="text" class="form-control search-bar" id="q-finance_transactions" placeholder="搜索单号、摘要、经办人...">
+            <select class="form-select" style="width:120px" id="type-finance_transactions" onchange="loadList('finance_transactions')">
+              <option value="">全部类型</option>
+              <option value="收入">收入</option>
+              <option value="支出">支出</option>
+            </select>
+            <button class="btn btn-outline-primary btn-sm" onclick="loadList('finance_transactions')"><i class="bi bi-search"></i></button>
+          </div>
+          <div class="table-responsive"><table class="table table-hover">
+            <thead><tr><th>收支单号</th><th>类型</th><th>经办人</th><th>所属公司</th><th>摘要</th><th>项目类别</th><th>金额</th><th>大写金额</th><th>经办日期</th><th>操作</th></tr></thead>
+            <tbody id="body-finance_transactions"></tbody>
+          </table></div>
+          <div id="pg-finance_transactions" class="d-flex justify-content-between align-items-center mt-2"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 财务核算 -->
+    <div id="page-finance_accounts" class="page-section">
+      <div class="card">
+        <div class="card-header d-flex align-items-center justify-content-between">
+          <span><i class="bi bi-calculator me-2 text-primary"></i>财务核算</span>
+          <button class="btn btn-primary btn-sm" onclick="openModal('finance_accounts')"><i class="bi bi-plus-lg me-1"></i>新增核算</button>
+        </div>
+        <div class="card-body">
+          <div class="filter-bar d-flex gap-2">
+            <input type="text" class="form-control search-bar" id="q-finance_accounts" placeholder="搜索核算单号、摘要...">
+            <button class="btn btn-outline-primary btn-sm" onclick="loadList('finance_accounts')"><i class="bi bi-search"></i></button>
+          </div>
+          <div class="table-responsive"><table class="table table-hover">
+            <thead><tr><th>核算单号</th><th>经办人</th><th>所属公司</th><th>摘要</th><th>项目类别</th><th>所属项目</th><th>施工班组</th><th>金额</th><th>状态</th><th>申请日期</th><th>操作</th></tr></thead>
+            <tbody id="body-finance_accounts"></tbody>
+          </table></div>
+          <div id="pg-finance_accounts" class="d-flex justify-content-between align-items-center mt-2"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 财务记账 -->
+    <div id="page-finance_bookkeeping" class="page-section">
+      <div class="card">
+        <div class="card-header d-flex align-items-center justify-content-between">
+          <span><i class="bi bi-journal-bookmark me-2 text-info"></i>财务记账</span>
+          <button class="btn btn-primary btn-sm" onclick="openModal('finance_bookkeeping')"><i class="bi bi-plus-lg me-1"></i>新增记账</button>
+        </div>
+        <div class="card-body">
+          <div class="filter-bar d-flex gap-2">
+            <input type="text" class="form-control search-bar" id="q-finance_bookkeeping" placeholder="搜索记账单号、摘要...">
+            <button class="btn btn-outline-primary btn-sm" onclick="loadList('finance_bookkeeping')"><i class="bi bi-search"></i></button>
+          </div>
+          <div class="table-responsive"><table class="table table-hover">
+            <thead><tr><th>记账单号</th><th>类型</th><th>经办人</th><th>摘要</th><th>金额</th><th>余额</th><th>所属项目</th><th>记账日期</th><th>操作</th></tr></thead>
+            <tbody id="body-finance_bookkeeping"></tbody>
+          </table></div>
+          <div id="pg-finance_bookkeeping" class="d-flex justify-content-between align-items-center mt-2"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 财务统计 -->
+    <div id="page-finance_stats" class="page-section">
+      <div class="row g-3 mb-4">
+        <div class="col-md-3"><div class="stat-card bg-green"><div class="icon"><i class="bi bi-arrow-down-circle"></i></div><div class="value" id="fs-income">-</div><div class="label">总收入(元)</div></div></div>
+        <div class="col-md-3"><div class="stat-card bg-red"><div class="icon"><i class="bi bi-arrow-up-circle"></i></div><div class="value" id="fs-expense">-</div><div class="label">总支出(元)</div></div></div>
+        <div class="col-md-3"><div class="stat-card bg-blue"><div class="icon"><i class="bi bi-wallet2"></i></div><div class="value" id="fs-balance">-</div><div class="label">收支余额(元)</div></div></div>
+        <div class="col-md-3"><div class="stat-card bg-orange"><div class="icon"><i class="bi bi-fuel-pump"></i></div><div class="value" id="fs-fuel">-</div><div class="label">油料总入库(L)</div></div></div>
+      </div>
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="card">
+            <div class="card-header"><i class="bi bi-bar-chart me-2"></i>月度收支趋势</div>
+            <div class="card-body"><canvas id="chart-monthly" height="200"></canvas></div>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="card">
+            <div class="card-header"><i class="bi bi-pie-chart me-2"></i>机械状态</div>
+            <div class="card-body d-flex justify-content-center align-items-center flex-column gap-3">
+              <canvas id="chart-machinery" height="200" style="max-width:200px"></canvas>
+              <div id="machinery-legend" class="d-flex gap-4"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Toast 通知 -->
+<div id="toast-container"></div>
+
+<!-- 通用模态框 -->
+<div class="modal fade" id="formModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalTitle">新增</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+        <button type="button" class="btn btn-primary" id="saveBtn" onclick="saveForm()">保存</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 删除确认框 -->
+<div class="modal fade" id="delModal" tabindex="-1">
+  <div class="modal-dialog modal-sm">
+    <div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title">确认删除</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">确定要删除这条记录吗？此操作不可撤销。</div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">取消</button>
+        <button type="button" class="btn btn-danger btn-sm" id="confirmDel">确认删除</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+
+// ===================== 全局状态 =====================
+const state = {
+  currentPage: 'dashboard',
+  pages: {},  // { module: { page, q } }
+  modal: { module: '', id: null },
+  enterprises: [],
+  projects: [],
+  teams: [],
+  machinery: []
+};
+
+// ===================== API 工具 =====================
+async function api(method, url, data) {
+  const opts = { method, headers: { 'Content-Type': 'application/json' } };
+  if (data) opts.body = JSON.stringify(data);
+  const res = await fetch(url, opts);
+  return res.json();
+}
+const GET = url => api('GET', url);
+const POST = (url, d) => api('POST', url, d);
+const PUT = (url, d) => api('PUT', url, d);
+const DEL = url => api('DELETE', url);
+
+// ===================== 通知 =====================
+function toast(msg, type = 'success') {
+  const id = 'toast-' + Date.now();
+  const icon = type === 'success' ? 'check-circle-fill' : 'exclamation-triangle-fill';
+  const color = type === 'success' ? 'success' : 'danger';
+  document.getElementById('toast-container').insertAdjacentHTML('beforeend', `
+    <div id="${id}" class="toast align-items-center text-bg-${color} border-0 show mb-2" role="alert">
+      <div class="d-flex"><div class="toast-body"><i class="bi bi-${icon} me-2"></i>${msg}</div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button></div>
+    </div>`);
+  setTimeout(() => document.getElementById(id)?.remove(), 3000);
+}
+
+// ===================== 导航 =====================
+const PAGE_TITLES = {
+  dashboard: '仪表盘', enterprises: '企业信息', projects: '项目档案', teams: '班组信息',
+  machinery: '机械进场', machinery_transfer: '转运点申请', machinery_supplement: '机械基础补录', machinery_exit: '机械退场',
+  attendance_logs: '在岗日志', fuel_receipts: '油料入库', fuel_measurements: '油量计量', project_measurements: '工程计量',
+  finance_transactions: '财务收支', finance_accounts: '财务核算', finance_bookkeeping: '财务记账', finance_stats: '财务统计'
+};
+
+function showPage(name) {
+  document.querySelectorAll('.page-section').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('[data-page]').forEach(el => el.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  document.querySelectorAll(`[data-page="${name}"]`).forEach(el => el.classList.add('active'));
+  document.getElementById('page-title').textContent = PAGE_TITLES[name] || name;
+  state.currentPage = name;
+  if (name === 'dashboard') loadDashboard();
+  else if (name === 'finance_stats') loadFinanceStats();
+  else loadList(name);
+  return false;
+}
+
+// ===================== 时钟 =====================
+function updateClock() {
+  const now = new Date();
+  document.getElementById('current-time').textContent = now.toLocaleString('zh-CN', { year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit', second:'2-digit' });
+}
+setInterval(updateClock, 1000);
+updateClock();
+
+// ===================== 仪表盘 =====================
+async function loadDashboard() {
+  const r = await GET('/api/dashboard');
+  if (!r.success) return;
+  const d = r.data;
+  document.getElementById('stat-enterprises').textContent = d.enterprises;
+  document.getElementById('stat-projects').textContent = d.projects;
+  document.getElementById('stat-teams').textContent = d.teams;
+  document.getElementById('stat-machinery').textContent = d.machinery;
+  document.getElementById('stat-active').textContent = d.activeMachinery;
+  document.getElementById('stat-balance').textContent = fmtMoney(d.balance);
+
+  const tbody1 = document.getElementById('dash-projects');
+  tbody1.innerHTML = d.recentProjects.map(p => `<tr>
+    <td>${p.project_name}</td><td>${p.company_name||'-'}</td>
+    <td><span class="badge ${statusBadge(p.status)}">${p.status||'-'}</span></td>
+    <td>${p.start_date||'-'}</td></tr>`).join('') || '<tr><td colspan="4" class="text-center text-muted">暂无数据</td></tr>';
+
+  const tbody2 = document.getElementById('dash-transactions');
+  tbody2.innerHTML = d.recentTransactions.map(t => `<tr>
+    <td class="text-muted small">${t.transaction_no}</td>
+    <td><span class="badge ${t.trans_type==='收入'?'bg-success':'bg-danger'}">${t.trans_type}</span></td>
+    <td>${t.summary||'-'}</td>
+    <td class="${t.trans_type==='收入'?'text-success':'text-danger'} fw-bold">${fmtMoney(t.amount)}</td>
+    <td class="text-muted small">${t.transaction_date||'-'}</td></tr>`).join('') || '<tr><td colspan="5" class="text-center text-muted">暂无数据</td></tr>';
+}
+
+// ===================== 列表加载 =====================
+async function loadList(module) {
+  if (!state.pages[module]) state.pages[module] = { page: 1 };
+  const pg = state.pages[module];
+  const q = (document.getElementById('q-' + module) || {}).value || '';
+  const transType = (document.getElementById('type-' + module) || {}).value || '';
+  let url = `/api/${module}?page=${pg.page}&pageSize=20&q=${encodeURIComponent(q)}`;
+  if (transType) url += `&trans_type=${encodeURIComponent(transType)}`;
+  const r = await GET(url);
+  if (!r.success) { toast('加载失败', 'error'); return; }
+  renderTable(module, r.data.rows);
+  renderPagination(module, r.data.total, pg.page, 20);
+}
+
+// ===================== 分页 =====================
+function renderPagination(module, total, page, pageSize) {
+  const pages = Math.ceil(total / pageSize);
+  const el = document.getElementById('pg-' + module);
+  if (!el) return;
+  el.innerHTML = `<small class="text-muted">共 ${total} 条记录</small>
+    <nav><ul class="pagination pagination-sm mb-0">
+      <li class="page-item ${page<=1?'disabled':''}"><a class="page-link" href="#" onclick="changePage('${module}',${page-1})">上一页</a></li>
+      ${Array.from({length:Math.min(5,pages)},(_,i)=>{const p=Math.max(1,Math.min(page-2,pages-4))+i; return `<li class="page-item ${p===page?'active':''}"><a class="page-link" href="#" onclick="changePage('${module}',${p})">${p}</a></li>`;}).join('')}
+      <li class="page-item ${page>=pages?'disabled':''}"><a class="page-link" href="#" onclick="changePage('${module}',${page+1})">下一页</a></li>
+    </ul></nav>`;
+}
+function changePage(module, page) {
+  state.pages[module] = state.pages[module] || {};
+  state.pages[module].page = page;
+  loadList(module);
+  return false;
+}
+
+// ===================== 表格渲染 =====================
+function renderTable(module, rows) {
+  const tbody = document.getElementById('body-' + module);
+  if (!tbody) return;
+  if (!rows || !rows.length) {
+    tbody.innerHTML = `<tr><td colspan="20" class="text-center text-muted py-4"><i class="bi bi-inbox me-2"></i>暂无数据</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = rows.map(r => rowHtml(module, r)).join('');
+}
+
+function rowHtml(module, r) {
+  const actions = `<td><button class="btn btn-outline-primary btn-action me-1" onclick="openModal('${module}',${r.id})"><i class="bi bi-pencil"></i></button><button class="btn btn-outline-danger btn-action" onclick="confirmDelete('${module}',${r.id})"><i class="bi bi-trash"></i></button></td>`;
+  switch(module) {
+    case 'enterprises':
+      return `<tr><td><small class="text-muted">${r.serial_no||'-'}</small></td><td><strong>${r.company_name}</strong></td><td>${r.credit_code||'-'}</td><td>${r.legal_rep||'-'}</td><td>${r.phone||'-'}</td><td>${r.bank_name||'-'}</td><td class="text-muted small">${fmtDate(r.created_at)}</td>${actions}</tr>`;
+    case 'projects':
+      return `<tr><td><small class="text-muted">${r.serial_no||'-'}</small></td><td><strong>${r.project_name}</strong></td><td>${r.company_name||'-'}</td><td>${r.location||'-'}</td><td><span class="badge ${statusBadge(r.status)}">${r.status||'-'}</span></td><td>${r.manager||'-'}</td><td>${r.start_date||'-'}</td><td>${r.planned_end_date||'-'}</td>${actions}</tr>`;
+    case 'teams':
+      return `<tr><td><small class="text-muted">${r.serial_no||'-'}</small></td><td><strong>${r.team_name}</strong></td><td>${r.company_name||'-'}</td><td>${r.project_name||'-'}</td><td>${r.team_type||'-'}</td><td>${r.team_leader||'-'}</td><td>${r.site_manager||'-'}</td><td>${r.contact_phone||'-'}</td>${actions}</tr>`;
+    case 'machinery':
+      return `<tr><td><small class="text-primary">${r.entry_id||'-'}</small></td><td>${r.device_type||'-'}</td><td>${r.ownership||'-'}</td><td>${r.driver||'-'}</td><td>${r.project_name||'-'}</td><td>${r.origin_point||'-'}</td><td class="text-muted small">${fmtDateTime(r.entry_datetime)}</td><td><span class="badge ${r.is_exited?'bg-secondary':'bg-success'}">${r.is_exited?'已退场':'在场'}</span></td>${actions}</tr>`;
+    case 'machinery_transfer':
+      return `<tr><td><small class="text-primary">${r.transfer_id||'-'}</small></td><td>${r.machinery_entry_id||'-'}</td><td>${r.device_type||'-'}</td><td>${r.driver||'-'}</td><td>${r.current_origin||'-'}</td><td>${r.apply_new_origin||'-'}</td><td><span class="badge ${r.status==='已审批'?'bg-success':'bg-warning text-dark'}">${r.status||'-'}</span></td><td class="text-muted small">${fmtDate(r.created_at)}</td>${actions}</tr>`;
+    case 'machinery_supplement':
+      return `<tr><td><small class="text-primary">${r.supplement_id||'-'}</small></td><td>${r.machinery_entry_id||'-'}</td><td>${r.device_type||'-'}</td><td>${r.driver||'-'}</td><td>${fileLink(r.invoice_attachment,'发票')}</td><td>${fileLink(r.contract_attachment,'合同')}</td><td>${fileLink(r.insurance_attachment,'保险单')}</td><td>${fileLink(r.license_attachment,'行驶证')}</td><td class="text-muted small">${fmtDate(r.created_at)}</td>${actions}</tr>`;
+    case 'machinery_exit':
+      return `<tr><td><small class="text-danger">${r.exit_id||'-'}</small></td><td>${r.machinery_entry_id||'-'}</td><td>${r.mine||'-'}</td><td>${r.project_name||'-'}</td><td class="text-muted small">${fmtDateTime(r.exit_time)}</td><td>${r.reason||'-'}</td>${actions}</tr>`;
+    case 'attendance_logs':
+      return `<tr><td><small class="text-primary">${r.log_id||'-'}</small></td><td>${r.machinery_entry_id||'-'}</td><td>${r.device_type||'-'}</td><td>${r.driver||'-'}</td><td><span class="badge ${r.checkin_type==='上班'?'bg-success':'bg-secondary'}">${r.checkin_type||'-'}</span></td><td class="text-muted small">${fmtDateTime(r.checkin_time)}</td><td><span class="badge ${r.is_exited?'bg-secondary':'bg-success'}">${r.is_exited?'已退场':'在场'}</span></td>${actions}</tr>`;
+    case 'fuel_receipts':
+      return `<tr><td><small class="text-primary">${r.receipt_no||'-'}</small></td><td>${r.operator||'-'}</td><td>${r.company_name||'-'}</td><td>${r.supplier||'-'}</td><td>${r.fuel_type||'-'}</td><td>${r.fuel_depot||'-'}</td><td class="fw-bold">${r.total_volume||0} L</td><td>${r.acceptance_method||'-'}</td><td class="text-muted small">${fmtDateTime(r.receipt_time)}</td>${actions}</tr>`;
+    case 'fuel_measurements':
+      return `<tr><td><small class="text-primary">${r.measure_id||'-'}</small></td><td>${r.machinery_entry_id||'-'}</td><td>${r.vehicle_plate||'-'}</td><td>${r.device_type||'-'}</td><td>${r.driver||'-'}</td><td>${r.fuel_depot||'-'}</td><td class="fw-bold">${r.fuel_amount||0} L</td><td class="text-muted small">${fmtDate(r.created_at)}</td>${actions}</tr>`;
+    case 'project_measurements':
+      return `<tr><td><small class="text-primary">${r.measure_id||'-'}</small></td><td>${r.machinery_entry_id||'-'}</td><td>${r.unload_point||'-'}</td><td>${r.vehicle_plate||'-'}</td><td class="fw-bold">${r.volume||0}</td><td>${r.unit||'方'}</td><td class="text-muted small">${fmtDateTime(r.measure_time)}</td>${actions}</tr>`;
+    case 'finance_transactions':
+      return `<tr><td><small class="text-muted">${r.transaction_no||'-'}</small></td><td><span class="badge ${r.trans_type==='收入'?'bg-success':'bg-danger'}">${r.trans_type}</span></td><td>${r.operator||'-'}</td><td>${r.company_name||'-'}</td><td>${r.summary||'-'}</td><td>${r.category||'-'}</td><td class="${r.trans_type==='收入'?'text-success':'text-danger'} fw-bold">${fmtMoney(r.amount)}</td><td class="small text-muted">${r.amount_cny||'-'}</td><td>${r.transaction_date||'-'}</td>${actions}</tr>`;
+    case 'finance_accounts':
+      return `<tr><td><small class="text-muted">${r.account_no||'-'}</small></td><td>${r.operator||'-'}</td><td>${r.company_name||'-'}</td><td>${r.summary||'-'}</td><td>${r.category||'-'}</td><td>${r.project_name||'-'}</td><td>${r.team_name||'-'}</td><td class="fw-bold">${fmtMoney(r.amount)}</td><td><span class="badge ${r.status==='已审核'?'bg-success':'bg-warning text-dark'}">${r.status||'-'}</span></td><td>${r.apply_date||'-'}</td>${actions}</tr>`;
+    case 'finance_bookkeeping':
+      return `<tr><td><small class="text-muted">${r.book_no||'-'}</small></td><td><span class="badge ${r.account_type==='收入'?'bg-success':'bg-danger'}">${r.account_type}</span></td><td>${r.operator||'-'}</td><td>${r.summary||'-'}</td><td class="${r.account_type==='收入'?'text-success':'text-danger'} fw-bold">${fmtMoney(r.amount)}</td><td class="fw-bold">${fmtMoney(r.balance)}</td><td>${r.project_name||'-'}</td><td>${r.book_date||'-'}</td>${actions}</tr>`;
+    default: return '';
+  }
+}
+
+// ===================== 财务统计 =====================
+let chartMonthly = null, chartMachinery = null;
+async function loadFinanceStats() {
+  const r = await GET('/api/finance_stats');
+  if (!r.success) return;
+  const d = r.data;
+  document.getElementById('fs-income').textContent = fmtMoney(d.income);
+  document.getElementById('fs-expense').textContent = fmtMoney(d.expense);
+  document.getElementById('fs-balance').textContent = fmtMoney(d.balance);
+  document.getElementById('fs-fuel').textContent = (d.fuelTotal||0).toFixed(1);
+
+  // 月度图表
+  const months = [...new Set([...d.monthlyIncome.map(x=>x.month), ...d.monthlyExpense.map(x=>x.month)])].sort().reverse().slice(0,12).reverse();
+  const incomeMap = Object.fromEntries(d.monthlyIncome.map(x=>[x.month,x.total]));
+  const expenseMap = Object.fromEntries(d.monthlyExpense.map(x=>[x.month,x.total]));
+  const ctx1 = document.getElementById('chart-monthly').getContext('2d');
+  if (chartMonthly) chartMonthly.destroy();
+  chartMonthly = new Chart(ctx1, {
+    type: 'bar',
+    data: {
+      labels: months,
+      datasets: [
+        { label: '收入', data: months.map(m=>incomeMap[m]||0), backgroundColor: '#34d399' },
+        { label: '支出', data: months.map(m=>expenseMap[m]||0), backgroundColor: '#f87171' }
+      ]
+    },
+    options: { responsive: true, plugins: { legend: { position: 'top' } } }
+  });
+
+  // 机械状态
+  const ctx2 = document.getElementById('chart-machinery').getContext('2d');
+  if (chartMachinery) chartMachinery.destroy();
+  const active = d.activeCount || 0, exited = (d.machineryCount||0) - active;
+  chartMachinery = new Chart(ctx2, {
+    type: 'doughnut',
+    data: {
+      labels: ['在场', '已退场'],
+      datasets: [{ data: [active, exited], backgroundColor: ['#34d399', '#94a3b8'] }]
+    },
+    options: { responsive: true, plugins: { legend: { display: false } } }
+  });
+  document.getElementById('machinery-legend').innerHTML = `
+    <div class="d-flex align-items-center gap-1"><span style="width:12px;height:12px;background:#34d399;border-radius:50%;display:inline-block"></span><small>在场 ${active}</small></div>
+    <div class="d-flex align-items-center gap-1"><span style="width:12px;height:12px;background:#94a3b8;border-radius:50%;display:inline-block"></span><small>已退场 ${exited}</small></div>`;
+}
+
+// ===================== 辅助函数 =====================
+function fmtMoney(v) { return v == null ? '-' : parseFloat(v).toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function fmtDate(s) { return s ? s.substring(0, 10) : '-'; }
+function fmtDateTime(s) { return s ? s.replace('T', ' ').substring(0, 16) : '-'; }
+function statusBadge(s) { const m = {'进行中':'bg-primary','已完工':'bg-success','暂停':'bg-warning text-dark','取消':'bg-secondary'}; return m[s] || 'bg-secondary'; }
+function fileLink(url, label) { return url ? `<a href="${url}" target="_blank" class="btn btn-outline-secondary btn-action">${label}</a>` : `<span class="text-muted small">-</span>`; }
+
+// ===================== 下拉数据加载 =====================
+async function loadDropdowns() {
+  const [e, p, t, m] = await Promise.all([
+    GET('/api/enterprises/all'),
+    GET('/api/projects/all'),
+    GET('/api/teams/all'),
+    GET('/api/machinery/all')
+  ]);
+  if (e.success) state.enterprises = e.data;
+  if (p.success) state.projects = p.data;
+  if (t.success) state.teams = t.data;
+  if (m.success) state.machinery = m.data;
+}
+
+function enterpriseOptions(selectedId) {
+  return state.enterprises.map(e => `<option value="${e.id}" ${e.id==selectedId?'selected':''}>${e.company_name}</option>`).join('');
+}
+function projectOptions(selectedId) {
+  return state.projects.map(p => `<option value="${p.id}" ${p.id==selectedId?'selected':''}>${p.project_name}</option>`).join('');
+}
+function teamOptions(selectedId) {
+  return state.teams.map(t => `<option value="${t.id}" ${t.id==selectedId?'selected':''}>${t.team_name}</option>`).join('');
+}
+function machineryOptions(selectedId) {
+  return state.machinery.map(m => `<option value="${m.entry_id}" ${m.entry_id==selectedId?'selected':''}>${m.entry_id} - ${m.device_type||''} (${m.driver||''})</option>`).join('');
+}
+
+// ===================== 表单定义 =====================
+function getFormHtml(module, data) {
+  const d = data || {};
+  const row2 = (a, b) => `<div class="row mb-3"><div class="col-md-6">${a}</div><div class="col-md-6">${b}</div></div>`;
+  const field = (label, name, type='text', extra='', required=false) =>
+    `<div class="mb-3"><label class="form-label">${label}${required?'<span class="text-danger">*</span>':''}</label><input type="${type}" class="form-control" name="${name}" value="${escHtml(d[name]||'')}" ${extra}></div>`;
+  const textarea = (label, name, rows=3) =>
+    `<div class="mb-3"><label class="form-label">${label}</label><textarea class="form-control" name="${name}" rows="${rows}">${escHtml(d[name]||'')}</textarea></div>`;
+  const select = (label, name, options, required=false) =>
+    `<div class="mb-3"><label class="form-label">${label}${required?'<span class="text-danger">*</span>':''}</label><select class="form-select" name="${name}">${options}</select></div>`;
+  const yesno = (label, name) =>
+    `<div class="mb-3"><label class="form-label">${label}</label><select class="form-select" name="${name}"><option value="0" ${!d[name]?'selected':''}>否</option><option value="1" ${d[name]?'selected':''}>是</option></select></div>`;
+
+  switch(module) {
+    case 'enterprises':
+      return `<div class="row mb-3"><div class="col-md-6">${field('企业名称','company_name','text','',true)}</div><div class="col-md-6">${field('统一社会信用代码','credit_code')}</div></div>
+        ${row2(field('法定代表人','legal_rep'), field('联系电话','phone'))}
+        ${field('注册地址','reg_address')}
+        ${row2(field('开户银行','bank_name'), field('银行账号','bank_account'))}
+        ${textarea('备注','notes',2)}`;
+
+    case 'projects':
+      return `<div class="row mb-3"><div class="col-md-8">${field('项目名称','project_name','text','',true)}</div><div class="col-md-4">${select('项目状态','status',`<option value="进行中" ${d.status==='进行中'?'selected':''}>进行中</option><option value="已完工" ${d.status==='已完工'?'selected':''}>已完工</option><option value="暂停" ${d.status==='暂停'?'selected':''}>暂停</option><option value="取消" ${d.status==='取消'?'selected':''}>取消</option>`)}</div></div>
+        ${select('所属企业','enterprise_id',`<option value="">-- 请选择 --</option>${enterpriseOptions(d.enterprise_id)}`)}
+        ${field('项目地点','location')}
+        ${textarea('主要工程内容','main_content')}
+        ${row2(field('开工日期','start_date','date'), field('计划完工日期','planned_end_date','date'))}
+        ${row2(field('项目负责人','manager'), field('联系电话','manager_phone'))}
+        ${textarea('备注','notes',2)}`;
+
+    case 'teams':
+      return `${field('班组名称','team_name','text','',true)}
+        ${row2(select('所属企业','enterprise_id',`<option value="">-- 请选择 --</option>${enterpriseOptions(d.enterprise_id)}`), select('所属项目','project_id',`<option value="">-- 请选择 --</option>${projectOptions(d.project_id)}`))}
+        ${row2(field('班组类型','team_type'), field('班组组长','team_leader'))}
+        ${row2(field('现场管理员','site_manager'), field('联系人','contact'))}
+        ${field('联系电话','contact_phone')}
+        ${textarea('备注','notes',2)}`;
+
+    case 'machinery':
+      return `${row2(field('经办人','operator'), field('设备类型','device_type','text','',true))}
+        ${row2(field('权属','ownership'), field('合作单位名称','partner_name'))}
+        ${row2(select('所属项目','project_id',`<option value="">-- 请选择 --</option>${projectOptions(d.project_id)}`), select('所属班组','team_id',`<option value="">-- 请选择 --</option>${teamOptions(d.team_id)}`))}
+        ${row2(field('使用人/司机','driver'), field('当前起运点','origin_point'))}
+        ${row2(field('进场日期时间','entry_datetime','datetime-local'), yesno('是否已退场','is_exited'))}
+        ${textarea('备注','notes',2)}`;
+
+    case 'machinery_transfer':
+      return `${select('机械进场标识','machinery_entry_id',`<option value="">-- 请输入/选择 --</option>${machineryOptions(d.machinery_entry_id)}`)}
+        ${row2(field('设备类型','device_type'), field('司机','driver'))}
+        ${row2(select('所属项目','project_id',`<option value="">-- 请选择 --</option>${projectOptions(d.project_id)}`), select('所属班组','team_id',`<option value="">-- 请选择 --</option>${teamOptions(d.team_id)}`))}
+        ${row2(field('当前起运点','current_origin'), field('申请转换起运点','apply_new_origin','text','',true))}
+        ${select('审批状态','status',`<option value="待审批" ${d.status==='待审批'?'selected':''}>待审批</option><option value="已审批" ${d.status==='已审批'?'selected':''}>已审批</option><option value="驳回" ${d.status==='驳回'?'selected':''}>驳回</option>`)}
+        ${textarea('备注','notes',2)}`;
+
+    case 'machinery_supplement':
+      return `${select('机械进场标识','machinery_entry_id',`<option value="">-- 请输入/选择 --</option>${machineryOptions(d.machinery_entry_id)}`)}
+        ${row2(field('设备类型','device_type'), field('司机','driver'))}
+        ${row2(field('发票附件URL','invoice_attachment'), field('合同附件URL','contract_attachment'))}
+        ${row2(field('保险单附件URL','insurance_attachment'), field('行驶证附件URL','license_attachment'))}
+        ${textarea('备注','notes',2)}`;
+
+    case 'machinery_exit':
+      return `${select('机械进场标识','machinery_entry_id',`<option value="">-- 请输入/选择 --</option>${machineryOptions(d.machinery_entry_id)}`)}
+        ${row2(field('矿山','mine'), field('退场时间','exit_time','datetime-local'))}
+        ${select('所属项目','project_id',`<option value="">-- 请选择 --</option>${projectOptions(d.project_id)}`)}
+        ${field('退场原因','reason')}
+        ${textarea('备注','notes',2)}`;
+
+    case 'attendance_logs':
+      return `${select('机械进场标识','machinery_entry_id',`<option value="">-- 请输入/选择 --</option>${machineryOptions(d.machinery_entry_id)}`)}
+        ${row2(field('设备类型','device_type'), field('司机','driver'))}
+        ${row2(select('打卡类型','checkin_type',`<option value="上班" ${d.checkin_type==='上班'||!d.checkin_type?'selected':''}>上班</option><option value="下班" ${d.checkin_type==='下班'?'selected':''}>下班</option>`), field('现场照片URL','photo_attachment'))}
+        ${textarea('备注','notes',2)}`;
+
+    case 'fuel_receipts':
+      return `${row2(field('经办人','operator'), field('油料供应方','supplier'))}
+        ${row2(select('所属公司','enterprise_id',`<option value="">-- 请选择 --</option>${enterpriseOptions(d.enterprise_id)}`), select('所属项目','project_id',`<option value="">-- 请选择 --</option>${projectOptions(d.project_id)}`))}
+        ${row2(field('入库归属油库','fuel_depot'), select('油品类型','fuel_type',`<option value="柴油" ${d.fuel_type==='柴油'||!d.fuel_type?'selected':''}>柴油</option><option value="汽油" ${d.fuel_type==='汽油'?'selected':''}>汽油</option><option value="其他" ${d.fuel_type==='其他'?'selected':''}>其他</option>`))}
+        ${row2(field('运输车辆车牌号','vehicle_plate'), field('入库总量(L)','total_volume','number','step=0.1 min=0',true))}
+        ${row2(field('入库时间','receipt_time','datetime-local'), field('验收方式','acceptance_method'))}
+        ${textarea('备注','notes',2)}`;
+
+    case 'fuel_measurements':
+      return `${select('机械进场标识','machinery_entry_id',`<option value="">-- 请输入/选择 --</option>${machineryOptions(d.machinery_entry_id)}`)}
+        ${row2(field('车牌号','vehicle_plate'), field('设备类型','device_type'))}
+        ${row2(field('设备名称','device_name'), field('司机','driver'))}
+        ${row2(field('加油油库','fuel_depot'), field('加油量(L)','fuel_amount','number','step=0.1 min=0'))}
+        ${textarea('备注','notes',2)}`;
+
+    case 'project_measurements':
+      return `${select('机械进场标识','machinery_entry_id',`<option value="">-- 请输入/选择 --</option>${machineryOptions(d.machinery_entry_id)}`)}
+        ${row2(field('卸货点标识','unload_point'), field('车牌号码','vehicle_plate'))}
+        ${row2(field('工程量','volume','number','step=0.01 min=0'), field('单位','unit','text','placeholder="方/吨/件"'))}
+        ${field('计量时间','measure_time','datetime-local')}
+        ${textarea('备注','notes',2)}`;
+
+    case 'finance_transactions':
+      return `${row2(field('经办人','operator','text','',true), field('经办日期','transaction_date','date'))}
+        ${select('所属公司','enterprise_id',`<option value="">-- 请选择 --</option>${enterpriseOptions(d.enterprise_id)}`)}
+        ${row2(field('所属部门','department'), field('项目类别','category'))}
+        ${row2(select('收支类型','trans_type',`<option value="收入" ${d.trans_type==='收入'?'selected':''}>收入</option><option value="支出" ${d.trans_type==='支出'||!d.trans_type?'selected':''}>支出</option>`), field('金额(元)','amount','number','step=0.01 min=0',true))}
+        ${textarea('摘要','summary')}
+        ${textarea('备注','notes',2)}`;
+
+    case 'finance_accounts':
+      return `${row2(field('经办人','operator','text','',true), field('申请审核日期','apply_date','date'))}
+        ${select('所属公司','enterprise_id',`<option value="">-- 请选择 --</option>${enterpriseOptions(d.enterprise_id)}`)}
+        ${row2(field('项目类别','category'), field('施工类别','construction_type'))}
+        ${row2(select('所属项目','project_id',`<option value="">-- 请选择 --</option>${projectOptions(d.project_id)}`), select('施工班组','team_id',`<option value="">-- 请选择 --</option>${teamOptions(d.team_id)}`))}
+        ${row2(field('核算类别','account_type'), field('金额(元)','amount','number','step=0.01 min=0'))}
+        ${select('审核状态','status',`<option value="待审核" ${d.status==='待审核'||!d.status?'selected':''}>待审核</option><option value="已审核" ${d.status==='已审核'?'selected':''}>已审核</option><option value="驳回" ${d.status==='驳回'?'selected':''}>驳回</option>`)}
+        ${textarea('摘要','summary')}
+        ${textarea('备注','notes',2)}`;
+
+    case 'finance_bookkeeping':
+      return `${row2(field('经办人','operator','text','',true), field('记账日期','book_date','date'))}
+        ${select('所属公司','enterprise_id',`<option value="">-- 请选择 --</option>${enterpriseOptions(d.enterprise_id)}`)}
+        ${row2(select('账目类型','account_type',`<option value="收入" ${d.account_type==='收入'?'selected':''}>收入</option><option value="支出" ${d.account_type==='支出'||!d.account_type?'selected':''}>支出</option>`), field('金额(元)','amount','number','step=0.01 min=0',true))}
+        ${select('关联项目','project_id',`<option value="">-- 请选择 --</option>${projectOptions(d.project_id)}`)}
+        ${textarea('摘要','summary')}
+        ${textarea('备注','notes',2)}`;
+
+    default: return '<p class="text-muted">暂无表单配置</p>';
+  }
+}
+
+function escHtml(s) { return String(s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+// ===================== 模态框 =====================
+const formModal = new bootstrap.Modal(document.getElementById('formModal'));
+
+async function openModal(module, id) {
+  await loadDropdowns();
+  state.modal = { module, id: id || null };
+  let data = null;
+  if (id) {
+    const r = await GET(`/api/${module}/${id}`);
+    if (r.success) data = r.data;
+  }
+  document.getElementById('modalTitle').textContent = (id ? '编辑' : '新增') + ' — ' + (PAGE_TITLES[module] || module);
+  document.getElementById('modalBody').innerHTML = getFormHtml(module, data);
+  formModal.show();
+}
+
+async function saveForm() {
+  const { module, id } = state.modal;
+  const body = document.getElementById('modalBody');
+  const formData = {};
+  body.querySelectorAll('input,select,textarea').forEach(el => {
+    if (el.name) formData[el.name] = el.value;
+  });
+
+  const btn = document.getElementById('saveBtn');
+  btn.disabled = true; btn.textContent = '保存中...';
+  try {
+    const r = id ? await PUT(`/api/${module}/${id}`, formData) : await POST(`/api/${module}`, formData);
+    if (r.success) {
+      toast(id ? '修改成功' : '新增成功');
+      formModal.hide();
+      loadList(module);
+      if (module === 'enterprises' || module === 'projects' || module === 'teams' || module === 'machinery') {
+        loadDropdowns();
+      }
+    } else {
+      toast(r.message || '操作失败', 'error');
+    }
+  } catch(e) {
+    toast('网络错误：' + e.message, 'error');
+  } finally {
+    btn.disabled = false; btn.textContent = '保存';
+  }
+}
+
+// ===================== 删除 =====================
+const delModal = new bootstrap.Modal(document.getElementById('delModal'));
+let pendingDel = null;
+
+function confirmDelete(module, id) {
+  pendingDel = { module, id };
+  delModal.show();
+}
+
+document.getElementById('confirmDel').addEventListener('click', async () => {
+  if (!pendingDel) return;
+  const { module, id } = pendingDel;
+  const r = await DEL(`/api/${module}/${id}`);
+  if (r.success) {
+    toast('删除成功');
+    loadList(module);
+  } else {
+    toast('删除失败', 'error');
+  }
+  delModal.hide();
+  pendingDel = null;
+});
+
+// Enter 键搜索
+document.querySelectorAll('[id^="q-"]').forEach(el => {
+  el.addEventListener('keydown', e => {
+    if (e.key === 'Enter') {
+      const module = el.id.replace('q-', '');
+      state.pages[module] = { page: 1 };
+      loadList(module);
+    }
+  });
+});
+
+// ===================== 初始化 =====================
+loadDashboard();
+</script>
+</body>
+</html>

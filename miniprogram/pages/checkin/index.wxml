@@ -1,0 +1,59 @@
+<view class="ck-page">
+
+  <!-- 取景 / 照片预览 -->
+  <view class="ck-cam-wrap">
+    <camera wx:if="{{!photoPath}}" device-position="back" flash="auto" class="ck-cam" binderror="camError"></camera>
+    <image wx:else src="{{photoPath}}" mode="aspectFill" class="ck-cam"></image>
+
+    <!-- 实时信息浮层（拍照前预览水印内容） -->
+    <view wx:if="{{!photoPath}}" class="ck-overlay">
+      <view class="ovl-row"><text class="ovl-k">时间</text><text class="ovl-v">{{nowText}}</text></view>
+      <view class="ovl-row"><text class="ovl-k">位置</text><text class="ovl-v">{{locText}}</text></view>
+      <view class="ovl-tag">📍 实时拍照 · 禁止相册 · 自动水印</view>
+    </view>
+
+    <view wx:if="{{photoPath}}" class="ck-shot-badge">✓ 已拍摄</view>
+  </view>
+
+  <!-- 表单 -->
+  <view class="ck-card">
+    <view class="ck-field">
+      <text class="ck-label">机械设备 <text class="req">*</text></text>
+      <picker range="{{machineryNames}}" value="{{machineryIndex}}" bindchange="onMachinery">
+        <view class="ck-picker {{machineryIndex<0?'ph':''}}">
+          {{machineryIndex>=0 ? machineryNames[machineryIndex] : '请选择在场机械'}}
+          <text class="ck-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="ck-field">
+      <text class="ck-label">打卡类型</text>
+      <view class="ck-seg">
+        <view class="seg {{checkinType==='上班'?'on':''}}" bindtap="setType" data-t="上班">🌅 上班</view>
+        <view class="seg {{checkinType==='下班'?'on':''}}" bindtap="setType" data-t="下班">🌇 下班</view>
+      </view>
+    </view>
+
+    <view class="ck-field last">
+      <text class="ck-label">备注</text>
+      <input class="ck-input" placeholder="可选填写" value="{{notes}}" bindinput="onNotes"/>
+    </view>
+  </view>
+
+  <!-- 操作按钮 -->
+  <view class="ck-actions">
+    <button wx:if="{{!photoPath}}" class="btn-shoot" bindtap="takePhoto" hover-class="btn-hover">
+      <text class="bs-ico">📷</text><text>拍照打卡</text>
+    </button>
+    <block wx:else>
+      <button class="btn-retake" bindtap="retake" hover-class="btn-hover">重拍</button>
+      <button class="btn-confirm {{submitting?'disabled':''}}" bindtap="submit" disabled="{{submitting}}" hover-class="btn-hover">
+        {{submitting ? '提交中…' : '确认提交'}}
+      </button>
+    </block>
+  </view>
+
+  <!-- 隐藏 canvas：合成水印用 -->
+  <canvas type="2d" id="wmCanvas" class="wm-canvas"></canvas>
+</view>

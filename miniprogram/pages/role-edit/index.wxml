@@ -1,0 +1,53 @@
+<scroll-view scroll-y style="height:100vh;background:#f5f7fb" enhanced show-scrollbar="{{false}}">
+  <view class="re-page">
+
+    <view class="card re-base anim-fadeup">
+      <view class="form-item">
+        <view class="form-label">角色名称 <text class="required">*</text></view>
+        <input class="form-input" placeholder="如：仓库管理员" value="{{name}}" bindinput="onName"/>
+      </view>
+      <view class="form-item">
+        <view class="form-label">角色说明</view>
+        <input class="form-input" placeholder="简要描述该角色职责" value="{{description}}" bindinput="onDesc"/>
+      </view>
+      <view class="form-item">
+        <view class="form-label">数据范围</view>
+        <picker range="{{dataScopes}}" range-key="name" value="{{scopeIndex}}" bindchange="onScope">
+          <view class="picker-display">
+            <text class="picker-val">{{dataScopes[scopeIndex].name || '全部数据'}}</text>
+            <text class="picker-arrow">›</text>
+          </view>
+        </picker>
+        <view class="scope-hint">「仅本人数据」时，该角色只能看到和操作自己创建的记录</view>
+      </view>
+    </view>
+
+    <view class="re-toolbar">
+      <view class="re-tt">权限分配</view>
+      <view class="re-quick">
+        <text class="rq-btn" bindtap="selectAll">全选</text>
+        <text class="rq-btn" bindtap="clearAll">清空</text>
+      </view>
+    </view>
+
+    <view wx:for="{{groups}}" wx:key="group" wx:for-item="g" class="card grp-card anim-fadeup">
+      <view class="grp-title">{{g.group}}</view>
+      <view wx:for="{{g.modules}}" wx:key="key" wx:for-item="m" class="mod-block">
+        <view class="mb-head">
+          <text class="mb-name">{{m.name}}</text>
+          <text class="mb-all" catchtap="toggleModule" data-mod="{{m.key}}">全选</text>
+        </view>
+        <view class="mb-chips">
+          <view wx:for="{{actions}}" wx:for-item="a" wx:key="key"
+            class="chip {{selected[m.key + ':' + a.key] ? 'on' : ''}}"
+            catchtap="toggleCell" data-key="{{m.key + ':' + a.key}}">{{a.name}}</view>
+        </view>
+      </view>
+    </view>
+
+    <button class="form-submit {{loading?'submitting':''}}" bindtap="save" disabled="{{loading}}">
+      {{loading ? '保存中...' : '保存角色'}}
+    </button>
+    <view style="height:40rpx"></view>
+  </view>
+</scroll-view>

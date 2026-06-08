@@ -1,0 +1,26 @@
+.list-wrap { height: calc(100vh - 560rpx); }
+
+/* 财务总览卡 */
+.fin-hero {
+  position: relative; overflow: hidden;
+  margin: 20rpx 24rpx 4rpx;
+  padding: 32rpx 34rpx;
+  border-radius: 26rpx;
+  background: linear-gradient(135deg, #2d3fa6 0%, #3b5bdb 55%, #6b8afd 100%);
+  box-shadow: 0 14rpx 36rpx rgba(59,91,219,.34);
+  animation: scaleIn .45s cubic-bezier(.22,.61,.36,1) both;
+}
+.fh-glow { position: absolute; top: -70rpx; right: -50rpx; width: 260rpx; height: 260rpx; background: radial-gradient(circle, rgba(255,255,255,.22) 0%, transparent 70%); }
+.fh-row { display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 1; }
+.fh-label { font-size: 24rpx; color: rgba(255,255,255,.8); letter-spacing: 1rpx; }
+.fh-link { font-size: 22rpx; color: #fff; background: rgba(255,255,255,.2); padding: 8rpx 20rpx; border-radius: 30rpx; }
+.fh-balance { font-size: 62rpx; font-weight: 800; color: #fff; letter-spacing: -1rpx; margin: 14rpx 0 24rpx; position: relative; z-index: 1; }
+.fh-balance.neg { color: #ffd5d0; }
+.fh-split { display: flex; align-items: center; position: relative; z-index: 1; }
+.fh-item { flex: 1; display: flex; align-items: center; gap: 12rpx; }
+.fh-dot { width: 14rpx; height: 14rpx; border-radius: 50%; }
+.fh-dot.in { background: #6ee7b7; }
+.fh-dot.out { background: #fda4a4; }
+.fh-it-lab { font-size: 21rpx; color: rgba(255,255,255,.7); }
+.fh-it-val { font-size: 28rpx; font-weight: 700; color: #fff; margin-top: 2rpx; }
+.fh-vline { width: 1rpx; height: 44rpx; background: rgba(255,255,255,.22); margin: 0 20rpx; }

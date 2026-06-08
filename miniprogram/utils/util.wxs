@@ -1,0 +1,73 @@
+// WXS 不支持正则字面量、箭头函数、模板字符串
+// 所有函数必须用 function 关键字
+
+function formatDate(str) {
+  if (!str) return '-';
+  return str.substring(0, 10);
+}
+
+function formatDateTime(str) {
+  if (!str) return '-';
+  var s = str.substring(0, 16);
+  // 把 T 替换为空格
+  var result = '';
+  for (var i = 0; i < s.length; i++) {
+    result += (s[i] === 'T') ? ' ' : s[i];
+  }
+  return result;
+}
+
+function fmtMoney(v) {
+  if (v === null || v === undefined || v === '') return '-';
+  var n = parseFloat(v);
+  if (isNaN(n)) return '-';
+
+  // toFixed(2)
+  var fixed = n.toFixed(2);
+  var dotIdx = fixed.indexOf('.');
+  var intPart = dotIdx >= 0 ? fixed.substring(0, dotIdx) : fixed;
+  var decPart = dotIdx >= 0 ? fixed.substring(dotIdx + 1) : '00';
+
+  // 处理负号
+  var sign = '';
+  if (intPart.length > 0 && intPart[0] === '-') {
+    sign = '-';
+    intPart = intPart.substring(1);
+  }
+
+  // 千分位
+  var result = '';
+  var count = 0;
+  for (var i = intPart.length - 1; i >= 0; i--) {
+    if (count > 0 && count % 3 === 0) {
+      result = ',' + result;
+    }
+    result = intPart[i] + result;
+    count++;
+  }
+
+  return sign + result + '.' + decPart;
+}
+
+function statusBadgeClass(s) {
+  if (s === '进行中' || s === '已完工' || s === '在场' || s === '收入' || s === '已审批' || s === '已审核') {
+    return 'badge-success';
+  }
+  if (s === '暂停' || s === '待审批' || s === '待审核' || s === '上班') {
+    return 'badge-warning';
+  }
+  if (s === '取消' || s === '已退场' || s === '下班') {
+    return 'badge-default';
+  }
+  if (s === '支出' || s === '驳回') {
+    return 'badge-danger';
+  }
+  return 'badge-default';
+}
+
+module.exports = {
+  formatDate: formatDate,
+  formatDateTime: formatDateTime,
+  fmtMoney: fmtMoney,
+  statusBadgeClass: statusBadgeClass
+};

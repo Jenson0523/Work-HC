@@ -1,0 +1,19 @@
+<view class="form-page">
+  <view class="card form-card anim-fadeup">
+    <view class="form-item">
+      <view class="form-label">原密码</view>
+      <input class="form-input" password placeholder="请输入原密码" value="{{old_password}}" bindinput="onInput" data-key="old_password"/>
+    </view>
+    <view class="form-item">
+      <view class="form-label">新密码</view>
+      <input class="form-input" password placeholder="至少6位" value="{{new_password}}" bindinput="onInput" data-key="new_password"/>
+    </view>
+    <view class="form-item">
+      <view class="form-label">确认新密码</view>
+      <input class="form-input" password placeholder="再次输入新密码" value="{{confirm}}" bindinput="onInput" data-key="confirm"/>
+    </view>
+  </view>
+  <button class="form-submit {{loading?'submitting':''}}" bindtap="submit" disabled="{{loading}}">
+    {{loading ? '提交中...' : '确认修改'}}
+  </button>
+</view>

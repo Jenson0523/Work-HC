@@ -1,0 +1,112 @@
+<wxs src="../../utils/util.wxs" module="util"/>
+<scroll-view scroll-y style="height:100vh;background:#f5f7fb" enhanced show-scrollbar="{{false}}">
+
+  <!-- 顶部 -->
+  <view class="s-hero anim-fadein">
+    <view class="s-orb"></view>
+    <view class="s-hero-row">
+      <view>
+        <view class="s-title">财务分析报表</view>
+        <view class="s-sub">实时统计 · 数据可视</view>
+      </view>
+      <view class="s-export" bindtap="onExport"><text>📤</text><text>导出</text></view>
+    </view>
+  </view>
+
+  <!-- KPI 四卡 -->
+  <view class="kpi4 anim-fadeup">
+    <view class="kc">
+      <view class="kc-ic ic-green">↑</view>
+      <view class="kc-v">¥{{util.fmtMoney(a.income)}}</view>
+      <view class="kc-l">总收入 · {{a.incomeCount||0}}笔</view>
+    </view>
+    <view class="kc">
+      <view class="kc-ic ic-red">↓</view>
+      <view class="kc-v">¥{{util.fmtMoney(a.expense)}}</view>
+      <view class="kc-l">总支出 · {{a.expenseCount||0}}笔</view>
+    </view>
+    <view class="kc">
+      <view class="kc-ic ic-blue">≈</view>
+      <view class="kc-v {{(a.balance||0)<0?'neg':''}}">¥{{util.fmtMoney(a.balance)}}</view>
+      <view class="kc-l">收支余额</view>
+    </view>
+    <view class="kc">
+      <view class="kc-ic ic-gold">∑</view>
+      <view class="kc-v">¥{{util.fmtMoney(a.avgIncome)}}</view>
+      <view class="kc-l">单笔均收入</view>
+    </view>
+  </view>
+
+  <!-- 支出构成 饼图 -->
+  <view class="section-head"><view class="sh-bar"></view><view class="sh-title">支出构成</view></view>
+  <view class="card chart-card anim-fadeup">
+    <view wx:if="{{donutSegs.length===0}}" class="empty-wrap" style="padding:40rpx 0"><view class="empty-icon">🥧</view><view class="empty-text">暂无支出数据</view></view>
+    <view wx:else class="donut-wrap">
+      <view class="donut" style="{{donutStyle}}">
+        <view class="donut-hole">
+          <view class="dh-v">¥{{util.fmtMoney(a.expense)}}</view>
+          <view class="dh-l">总支出</view>
+        </view>
+      </view>
+      <view class="donut-legend">
+        <view wx:for="{{donutSegs}}" wx:key="name" class="dl-item">
+          <view class="dl-dot" style="background:{{item.color}}"></view>
+          <text class="dl-name">{{item.name}}</text>
+          <text class="dl-pct">{{item.pct}}%</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 月度收支 -->
+  <view class="section-head"><view class="sh-bar"></view><view class="sh-title">月度收支趋势</view></view>
+  <view class="card chart-card anim-fadeup">
+    <view wx:if="{{monthly.length===0}}" class="empty-wrap" style="padding:40rpx 0"><view class="empty-icon">📊</view><view class="empty-text">暂无月度数据</view></view>
+    <block wx:else>
+      <view class="bars">
+        <view wx:for="{{monthly}}" wx:key="month" class="bar-col">
+          <view class="bar-stack">
+            <view class="bt">{{item.incomeT}}</view>
+            <view class="bar b-in" style="height:{{item.incomeH}}rpx"></view>
+          </view>
+          <view class="bar-stack">
+            <view class="bt bt-o">{{item.expenseT}}</view>
+            <view class="bar b-out" style="height:{{item.expenseH}}rpx"></view>
+          </view>
+          <view class="bar-m">{{item.month}}</view>
+        </view>
+      </view>
+      <view class="bar-legend">
+        <view class="bl"><view class="bl-d in"></view><text>收入</text></view>
+        <view class="bl"><view class="bl-d out"></view><text>支出</text></view>
+      </view>
+    </block>
+  </view>
+
+  <!-- 类别排行 -->
+  <view class="section-head"><view class="sh-bar"></view><view class="sh-title">收支类别排行</view></view>
+  <view class="card chart-card anim-fadeup">
+    <view wx:if="{{catRank.length===0}}" class="empty-wrap" style="padding:30rpx 0"><view class="empty-text">暂无数据</view></view>
+    <view wx:for="{{catRank}}" wx:key="name" class="rank-row">
+      <view class="rank-top">
+        <text class="rank-name">{{item.name}}</text>
+        <text class="rank-val">¥{{util.fmtMoney(item.income + item.expense)}}</text>
+      </view>
+      <view class="rank-track"><view class="rank-fill" style="width:{{item.w}}%"></view></view>
+    </view>
+  </view>
+
+  <!-- 项目维度 -->
+  <view wx:if="{{projRank.length>0}}" class="section-head"><view class="sh-bar"></view><view class="sh-title">项目核算金额</view></view>
+  <view wx:if="{{projRank.length>0}}" class="card chart-card anim-fadeup" style="margin-bottom:60rpx">
+    <view wx:for="{{projRank}}" wx:key="name" class="rank-row">
+      <view class="rank-top">
+        <text class="rank-name">{{item.name}}</text>
+        <text class="rank-val gold">¥{{util.fmtMoney(item.amount)}}</text>
+      </view>
+      <view class="rank-track"><view class="rank-fill gold-fill" style="width:{{item.w}}%"></view></view>
+    </view>
+  </view>
+
+  <view style="height:40rpx"></view>
+</scroll-view>
